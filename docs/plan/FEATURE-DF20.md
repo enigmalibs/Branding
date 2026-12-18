@@ -1,6 +1,6 @@
 # FEATURE-DF20 — WorkTracker app icon variants
 
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** FEATURE
 **Branch:** feature/feature-df20-phase01-checklist-board-timeline, feature/feature-df20-phase02-calendar-progress-stack
 **Run:** feature/2026-12-18-worktracker-icon-variants
@@ -55,7 +55,7 @@ request, once the pick is made.
 
 ### PHASE01 — Checklist, board and timeline shapes
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: a `# --- Enigma.WorkTracker` section with the drawings of shapes A–C; the `work-tracker`

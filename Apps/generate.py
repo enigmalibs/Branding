@@ -695,6 +695,58 @@ def licensing_signed_page(p):
     ]
 
 
+# --- Enigma.WorkTracker ---------------------------------------------------------------------------
+# Drawn without the tile's colour: a hole is cut out of its shape, so export.py takes any of them as is.
+
+def tick(x, y, size, color, width):
+    """A tick whose corner is at (x, y), its long arm rising to the right."""
+    return stroke(f"M{n(x - size * 0.45)} {n(y - size * 0.45)}L{n(x)} {n(y)}L{n(x + size)} {n(y - size)}",
+                  color, width, "round", "round")
+
+
+def tracker_checklist(p):
+    clip = rounded_rect_d(92, 36, 72, 32, 12) + rounded_rect_d(116, 44, 24, 8, 4)
+    out = [
+        f'<rect x="54" y="52" width="148" height="168" rx="20" fill="{p.main}"/>',
+        f'<path d="{clip}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<rect x="70" y="76" width="116" height="128" rx="10" fill="{p.light}"/>',
+    ]
+    for i, (y, w) in enumerate(((104, 52), (140, 40), (176, 48))):
+        out.append(f'<rect x="118" y="{y - 6}" width="{w}" height="12" rx="6" fill="{p.main}"/>')
+        out.append(tick(93, y + 7, 15, p.accent, 10) if i < 2 else
+                   f'<rect x="85" y="{y - 10}" width="20" height="20" rx="5" fill="none" stroke="{p.main}" stroke-width="6"/>')
+    return out
+
+
+def tracker_board(p):
+    out = [f'<rect x="36" y="52" width="184" height="152" rx="20" fill="{p.main}"/>']
+    for x, cards in ((50, 3), (106, 1), (162, 1)):
+        out.append(f'<rect x="{x}" y="66" width="44" height="124" rx="10" fill="{p.shade}"/>')
+        out += [f'<rect x="{x + 5}" y="{71 + i * 32}" width="34" height="26" rx="6" fill="{p.light}"/>' for i in range(cards)]
+    # The card on the move, from the second column to the third, lifted off the board by a rim of main.
+    lift = 'transform="rotate(-10 156 136)"'
+    return out + [f'<rect x="125" y="109" width="62" height="54" rx="14" fill="{p.main}" {lift}/>',
+                  f'<rect x="131" y="115" width="50" height="42" rx="9" fill="{p.accent}" {lift}/>']
+
+
+def tracker_timeline(p):
+    # Each follow-up is a speech bubble pointing at its date on the rail.
+    out = [stroke("M128 40V216", p.shade, 12)]
+    for i, (y, left) in enumerate(((68, False), (128, True), (188, False))):
+        fill = p.accent if i == 0 else p.main
+        x = 36 if left else 156
+        # The pointer overlaps the bubble by 2 and turns the same way round as it, so the two fill as one.
+        base, tip = (x + 62, x + 72) if left else (x + 2, x - 8)
+        pointer = (f"M{base} {y - 11}L{tip} {y}L{base} {y + 11}Z" if left else
+                   f"M{base} {y + 11}L{tip} {y}L{base} {y - 11}Z")
+        out += [f'<path d="{rounded_rect_d(x, y - 26, 64, 52, 14)}{pointer}" fill="{fill}"/>',
+                f'<circle cx="128" cy="{y}" r="13" fill="{fill}"/>']
+        if i:
+            out += [f'<rect x="{x + 12}" y="{y - 12}" width="36" height="9" rx="4.5" fill="{p.deep}"/>',
+                    f'<rect x="{x + 12}" y="{y + 4}" width="24" height="9" rx="4.5" fill="{p.deep}"/>']
+    return out
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -789,6 +841,15 @@ APPS = [
             ("D", "Signed envelope", "A JSON page signed at the bottom in the accent.", licensing_signed_page),
         ],
     },
+    {
+        "key": "work-tracker", "prefix": "WT", "name": "Enigma.WorkTracker",
+        "about": "Tracks work by project and topic: tasks, follow-ups, and what needs attention.",
+        "shapes": [
+            ("A", "Checklist", "A clipboard of tasks, two ticked in the accent, one still open.", tracker_checklist),
+            ("B", "Board", "A Kanban board, one card in the accent moving to the next column.", tracker_board),
+            ("C", "Timeline", "A topic's follow-ups on a timeline, the latest in the accent.", tracker_timeline),
+        ],
+    },
 ]
 
 
@@ -813,7 +874,7 @@ def write_icons():
             for p in PALETTES:
                 variant_id = f'{app["prefix"]}-{letter}{p.number}'
                 rel = f'{app["key"]}/{app["key"]}-{letter}{p.number}.svg'
-                (ROOT / rel).write_text(svg(variant_id, f'{app["name"]}, {title}, {p.name}', draw(p)))
+                (ROOT / rel).write_text(svg(variant_id, f'{app["name"]}, {title}, {p.name}', draw(p)), encoding="utf-8")
                 variants.append(rel)
     return variants
 
@@ -853,7 +914,7 @@ def write_preview():
     page_html = PAGE.replace("{{LEGEND}}", legend).replace("{{FAMILY}}", family) \
         .replace("{{SECTIONS}}", "".join(sections)).replace("{{NAV}}", nav) \
         .replace("{{APPCOUNT}}", str(len(APPS))).replace("{{COUNT}}", str(sum(len(a["shapes"]) for a in APPS) * len(PALETTES)))
-    (ROOT / "preview.html").write_text(page_html)
+    (ROOT / "preview.html").write_text(page_html, encoding="utf-8")
 
 
 PAGE = """<!doctype html>
