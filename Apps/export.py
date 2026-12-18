@@ -130,6 +130,20 @@ def licensing_small_live(p):
     ]
 
 
+def work_tracker_small_live(p):
+    # The three follow-ups, 5 x 4 grid steps each and without their lines, on a rail 2 steps wide: a rail of
+    # one step could not be centred on the grid. Each pointer overlaps its bubble by 2 units and turns the same
+    # way round as it, so the two fill as one; the pointers are the only diagonals.
+    out = [f'<rect x="112" y="16" width="32" height="224" fill="{p.shade}"/>']
+    for y, left, fill in ((16, False, p.accent), (96, True, p.main), (176, False, p.main)):
+        mid = y + 32
+        bubble = g.rounded_rect_d(16 if left else 160, y, 80, 64, 16)
+        pointer = (f"M94 {mid - 12}L108 {mid}L94 {mid + 12}Z" if left else
+                   f"M162 {mid + 12}L148 {mid}L162 {mid - 12}Z")
+        out.append(f'<path d="{bubble}{pointer}" fill="{fill}"/>')
+    return out
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -141,6 +155,7 @@ CHOSEN = [
     ("hardcopy", "B", 2, "enigma-hardcopy", hardcopy_small_live),
     ("backup", "B", 2, "enigma-backup", backup_small_live),
     ("licensing", "A", 2, "enigma-licensing", licensing_small_live),
+    ("work-tracker", "C", 2, "enigma-work-tracker", work_tracker_small_live),
 ]
 
 
