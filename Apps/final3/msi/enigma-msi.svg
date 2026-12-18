@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
   Enigma.Msi application icon without the tile, filling the frame (final3): MSI-A2 in Branding/Apps/preview.html, Taped cube in the Soft palette.
-  The final2/ drawing scaled by 1.2727 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
+  The tile-free drawing scaled by 1.2727 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
   The master for every frame, 16 to 256 px.
   Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
 -->
