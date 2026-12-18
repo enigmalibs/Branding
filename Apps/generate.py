@@ -747,6 +747,42 @@ def tracker_timeline(p):
     return out
 
 
+def tracker_calendar(p):
+    days = [f'<rect x="{x}" y="{y}" width="36" height="36" rx="8" fill="{p.light}"/>'
+            for y in (112, 164) for x in (60, 110, 160) if (x, y) != (160, 164)]
+    return [
+        f'<rect x="44" y="56" width="168" height="160" rx="20" fill="{p.main}"/>',
+        f'<path d="M64 56H192A20 20 0 0 1 212 76V96H44V76A20 20 0 0 1 64 56Z" fill="{p.shade}"/>',
+        *(f'<rect x="{x}" y="40" width="16" height="36" rx="8" fill="{p.light}"/>' for x in (80, 160)),
+        *days,
+        # The due day.
+        f'<rect x="160" y="164" width="36" height="36" rx="8" fill="{p.accent}"/>',
+        tick(173.6, 190, 16, p.deep, 7),
+    ]
+
+
+def tracker_progress(p):
+    # Three quarters done, from the top round to the left; the track shows what is left.
+    return [
+        f'<circle cx="128" cy="128" r="68" fill="none" stroke="{p.shade}" stroke-width="28"/>',
+        stroke("M128 60A68 68 0 1 1 60 128", p.main, 28, "round"),
+        tick(118, 146, 36, p.accent, 18),
+    ]
+
+
+def tracker_stack(p):
+    # Project, topic and task: the task in front, ticked.
+    return [
+        f'<rect x="76" y="40" width="104" height="80" rx="14" fill="{p.deep}"/>',
+        f'<rect x="60" y="60" width="136" height="80" rx="16" fill="{p.shade}"/>',
+        f'<rect x="44" y="82" width="168" height="134" rx="18" fill="{p.main}"/>',
+        f'<circle cx="88" cy="149" r="24" fill="{p.accent}"/>',
+        tick(84, 157, 14, p.deep, 8),
+        f'<rect x="126" y="130" width="62" height="12" rx="6" fill="{p.deep}"/>',
+        f'<rect x="126" y="156" width="42" height="12" rx="6" fill="{p.deep}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -848,6 +884,9 @@ APPS = [
             ("A", "Checklist", "A clipboard of tasks, two ticked in the accent, one still open.", tracker_checklist),
             ("B", "Board", "A Kanban board, one card in the accent moving to the next column.", tracker_board),
             ("C", "Timeline", "A topic's follow-ups on a timeline, the latest in the accent.", tracker_timeline),
+            ("D", "Calendar", "A calendar page, the due day in the accent and ticked.", tracker_calendar),
+            ("E", "Progress", "A ring three quarters done round an accent tick.", tracker_progress),
+            ("F", "Stack", "Project, topic and task stacked, the task ticked in the accent.", tracker_stack),
         ],
     },
 ]

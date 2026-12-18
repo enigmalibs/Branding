@@ -1,6 +1,6 @@
 # FEATURE-DF20 — WorkTracker app icon variants
 
-**Status:** IN PROGRESS
+**Status:** DONE
 **Type:** FEATURE
 **Branch:** feature/feature-df20-phase01-checklist-board-timeline, feature/feature-df20-phase02-calendar-progress-stack
 **Run:** feature/2026-12-18-worktracker-icon-variants
@@ -80,7 +80,7 @@ Acceptance criteria:
 
 ### PHASE02 — Calendar, progress and stack shapes
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: the drawings of shapes D–F, added to the `work-tracker` entry.

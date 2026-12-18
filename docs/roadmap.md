@@ -1,9 +1,9 @@
-| ID           | Title                                  | Status      | Plan                      |
-|--------------|----------------------------------------|-------------|---------------------------|
-| FEATURE-8F6B | Tile-free app icons in Apps/final2     | DONE        | docs/plan/FEATURE-8F6B.md |
-| FEATURE-BF15 | Frame-filling app icons in Apps/final3 | DONE        | docs/plan/FEATURE-BF15.md |
-| - PHASE01    | Fit masters into final3                | DONE        | (in FEATURE-BF15.md)      |
-| - PHASE02    | Grid-drawn small icons                 | DONE        | (in FEATURE-BF15.md)      |
-| FEATURE-DF20 | WorkTracker app icon variants          | IN PROGRESS | docs/plan/FEATURE-DF20.md |
-| - PHASE01    | Checklist, board and timeline shapes   | DONE        | (in FEATURE-DF20.md)      |
-| - PHASE02    | Calendar, progress and stack shapes    | TODO        | (in FEATURE-DF20.md)      |
+| ID           | Title                                  | Status | Plan                      |
+|--------------|----------------------------------------|--------|---------------------------|
+| FEATURE-8F6B | Tile-free app icons in Apps/final2     | DONE   | docs/plan/FEATURE-8F6B.md |
+| FEATURE-BF15 | Frame-filling app icons in Apps/final3 | DONE   | docs/plan/FEATURE-BF15.md |
+| - PHASE01    | Fit masters into final3                | DONE   | (in FEATURE-BF15.md)      |
+| - PHASE02    | Grid-drawn small icons                 | DONE   | (in FEATURE-BF15.md)      |
+| FEATURE-DF20 | WorkTracker app icon variants          | DONE   | docs/plan/FEATURE-DF20.md |
+| - PHASE01    | Checklist, board and timeline shapes   | DONE   | (in FEATURE-DF20.md)      |
+| - PHASE02    | Calendar, progress and stack shapes    | DONE   | (in FEATURE-DF20.md)      |
