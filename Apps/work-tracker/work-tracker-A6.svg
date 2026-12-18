@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- WT-A6: Enigma.WorkTracker, Checklist, Peach & Sky -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="54" y="52" width="148" height="168" rx="20" fill="#FFB894"/>
+  <path d="M104 36H152A12 12 0 0 1 164 48V56A12 12 0 0 1 152 68H104A12 12 0 0 1 92 56V48A12 12 0 0 1 104 36ZM120 44H136A4 4 0 0 1 140 48V48A4 4 0 0 1 136 52H120A4 4 0 0 1 116 48V48A4 4 0 0 1 120 44Z" fill="#F2956A" fill-rule="evenodd"/>
+  <rect x="70" y="76" width="116" height="128" rx="10" fill="#FFE6D9"/>
+  <rect x="118" y="98" width="52" height="12" rx="6" fill="#FFB894"/>
+  <path d="M86.25 104.25L93 111L108 96" fill="none" stroke="#9DC4F5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="118" y="134" width="40" height="12" rx="6" fill="#FFB894"/>
+  <path d="M86.25 140.25L93 147L108 132" fill="none" stroke="#9DC4F5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="118" y="170" width="48" height="12" rx="6" fill="#FFB894"/>
+  <rect x="85" y="166" width="20" height="20" rx="5" fill="none" stroke="#FFB894" stroke-width="6"/>
+</svg>
