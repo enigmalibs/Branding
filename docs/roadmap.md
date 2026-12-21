@@ -7,3 +7,6 @@
 | FEATURE-DF20 | WorkTracker app icon variants          | DONE   | docs/plan/FEATURE-DF20.md |
 | - PHASE01    | Checklist, board and timeline shapes   | DONE   | (in FEATURE-DF20.md)      |
 | - PHASE02    | Calendar, progress and stack shapes    | DONE   | (in FEATURE-DF20.md)      |
+| FEATURE-6B94 | Draw app icon variants                 | TODO   | docs/plan/FEATURE-6B94.md |
+| - PHASE01    | Flowchart, shapes and selection        | TODO   | (in FEATURE-6B94.md)      |
+| - PHASE02    | Pencil, class diagram and diagram page | TODO   | (in FEATURE-6B94.md)      |
