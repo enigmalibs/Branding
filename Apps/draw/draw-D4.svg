@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DR-D4: Enigma.Draw, Pencil, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="152" y="154" width="68" height="68" rx="14" fill="#B8A6F2"/>
+  <path d="M152 188H60" fill="none" stroke="#957FE0" stroke-width="12"/>
+  <path d="M52 188L104.98 166.14L73.86 135.02Z" fill="#EAE4FD"/>
+  <path d="M52 188L71.62 179.9L60.1 168.38Z" fill="#7F6AC6"/>
+  <path d="M104.98 166.14L183.97 87.14L152.86 56.03L73.86 135.02Z" fill="#FFB894"/>
+  <path d="M183.97 87.14L198.37 72.74A11 11 0 0 0 198.37 57.19L182.81 41.63A11 11 0 0 0 167.26 41.63L152.86 56.03Z" fill="#7F6AC6"/>
+</svg>

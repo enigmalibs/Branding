@@ -1,6 +1,6 @@
 # FEATURE-6B94 — Draw app icon variants
 
-**Status:** IN PROGRESS
+**Status:** DONE
 **Type:** FEATURE
 **Branch:** feature/feature-6b94-phase01-flowchart-shapes-selection, feature/feature-6b94-phase02-pencil-class-page
 **Run:** feature/2026-12-21-draw-icon-variants
@@ -85,7 +85,7 @@ Acceptance criteria:
 
 ### PHASE02 — Pencil, class diagram and diagram page
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: the drawings of shapes D–F, added to the `draw` entry.
