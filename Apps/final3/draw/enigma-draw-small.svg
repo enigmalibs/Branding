@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Draw application icon without the tile, filling the frame (final3), simplified for the 16 to 32 px frames: enigma-draw.svg with heavier marks and fewer details.
+  Drawn on the live area, 16 to 240, with its straight edges on the 16-unit grid.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+  <rect x="64" y="16" width="128" height="48" rx="24" fill="#6A9BF4"/>
+  <rect x="112" y="64" width="32" height="32" fill="#4F7FDB"/>
+  <path d="M48 128H96V144H64V160H48Z" fill="#4F7FDB"/>
+  <path d="M208 128H160V144H192V160H208Z" fill="#4F7FDB"/>
+  <path d="M32 160L80 160L56 192Z" fill="#4F7FDB"/>
+  <path d="M176 160L224 160L200 192Z" fill="#4F7FDB"/>
+  <path d="M128 80L184 136L128 192L72 136Z" fill="#63C77D"/>
+  <rect x="16" y="192" width="80" height="48" rx="12" fill="#6A9BF4"/>
+  <rect x="160" y="192" width="80" height="48" rx="12" fill="#6A9BF4"/>
+</svg>

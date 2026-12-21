@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DR-B6: Enigma.Draw, Shapes, Peach & Sky -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="38" y="42" width="100" height="100" rx="16" fill="#F2956A"/>
+  <circle cx="166" cy="102" r="54" fill="#FFB894"/>
+  <path d="M128 112L196 212H60Z" fill="#9DC4F5" stroke="#9DC4F5" stroke-width="16" stroke-linejoin="round"/>
+</svg>

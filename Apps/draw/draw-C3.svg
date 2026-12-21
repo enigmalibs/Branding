@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DR-C3: Enigma.Draw, Selection, Sky & Mint -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <circle cx="128" cy="140" r="52" fill="#9DC4F5"/>
+  <rect x="62" y="74" width="132" height="132" fill="none" stroke="#74A3E6" stroke-width="6"/>
+  <path d="M128 74V58" fill="none" stroke="#74A3E6" stroke-width="6"/>
+  <rect x="51" y="63" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="117" y="63" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="183" y="63" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="51" y="129" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="183" y="129" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="51" y="195" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="117" y="195" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <rect x="183" y="195" width="22" height="22" rx="5" fill="#E1EDFD" stroke="#74A3E6" stroke-width="5"/>
+  <circle cx="128" cy="46" r="13" fill="#93DDBA"/>
+</svg>

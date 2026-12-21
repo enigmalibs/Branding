@@ -144,6 +144,24 @@ def work_tracker_small_live(p):
     return out
 
 
+def draw_small_live(p):
+    # The start, the decision and its two steps, with the branches' arrowheads but not the start's. Each step is
+    # 5 grid steps wide, so its centre lies on a half step and a branch one step wide can stand on it; the stub
+    # under the start is 2 steps wide, as one could not be centred. The diamond and the arrowheads are the only
+    # diagonals.
+    return [
+        f'<rect x="64" y="16" width="128" height="48" rx="24" fill="{p.main}"/>',
+        f'<rect x="112" y="64" width="32" height="32" fill="{p.shade}"/>',
+        f'<path d="M48 128H96V144H64V160H48Z" fill="{p.shade}"/>',
+        f'<path d="M208 128H160V144H192V160H208Z" fill="{p.shade}"/>',
+        g.poly([(32, 160), (80, 160), (56, 192)], p.shade),
+        g.poly([(176, 160), (224, 160), (200, 192)], p.shade),
+        g.poly([(128, 80), (184, 136), (128, 192), (72, 136)], p.accent),
+        f'<rect x="16" y="192" width="80" height="48" rx="12" fill="{p.main}"/>',
+        f'<rect x="160" y="192" width="80" height="48" rx="12" fill="{p.main}"/>',
+    ]
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -156,6 +174,7 @@ CHOSEN = [
     ("backup", "B", 2, "enigma-backup", backup_small_live),
     ("licensing", "A", 2, "enigma-licensing", licensing_small_live),
     ("work-tracker", "C", 2, "enigma-work-tracker", work_tracker_small_live),
+    ("draw", "A", 2, "enigma-draw", draw_small_live),
 ]
 
 

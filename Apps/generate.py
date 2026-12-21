@@ -783,6 +783,126 @@ def tracker_stack(p):
     ]
 
 
+# --- Enigma.Draw ----------------------------------------------------------------------------------
+# Drawn without the tile's colour, like Enigma.WorkTracker, so export.py takes any of them as is.
+
+def arrow_head(x, y, dx, dy, length, half, color):
+    """A filled arrowhead whose tip is at (x, y), pointing along the unit direction (dx, dy)."""
+    bx, by = x - dx * length, y - dy * length
+    return poly([(x, y), (bx - dy * half, by + dx * half), (bx + dy * half, by - dx * half)], color)
+
+
+def draw_flowchart(p):
+    # Start, a decision, and the two steps it branches to. The connectors stop where their heads begin.
+    line, head, half = 12, 16, 13
+    return [
+        f'<rect x="82" y="36" width="92" height="36" rx="18" fill="{p.main}"/>',
+        stroke(f"M128 72V{94 - head}", p.shade, line),
+        arrow_head(128, 94, 0, 1, head, half, p.shade),
+        poly([(128, 94), (166, 132), (128, 170), (90, 132)], p.accent),
+        stroke(f"M90 132H66V{182 - head}", p.shade, line),
+        stroke(f"M166 132H190V{182 - head}", p.shade, line),
+        arrow_head(66, 182, 0, 1, head, half, p.shade),
+        arrow_head(190, 182, 0, 1, head, half, p.shade),
+        f'<rect x="36" y="182" width="60" height="38" rx="9" fill="{p.main}"/>',
+        f'<rect x="160" y="182" width="60" height="38" rx="9" fill="{p.main}"/>',
+    ]
+
+
+def draw_shapes(p):
+    # The shape palette's basics, overlapping: a square behind, a circle, and the triangle in front.
+    return [
+        f'<rect x="38" y="42" width="100" height="100" rx="16" fill="{p.shade}"/>',
+        f'<circle cx="166" cy="102" r="54" fill="{p.main}"/>',
+        # Rounded by a stroke of its own colour.
+        f'<path d="M128 112L196 212H60Z" fill="{p.accent}" stroke="{p.accent}" stroke-width="16" stroke-linejoin="round"/>',
+    ]
+
+
+def draw_selection(p):
+    # A circle in its selection frame: a handle on each corner and side, the rotate handle above. The handles
+    # are light with a rim of main, so they read on a light desktop as on the tile.
+    x0, y0, x1, y1, h = 62, 74, 194, 206, 11
+    handles = [(x, y) for y in (y0, (y0 + y1) / 2, y1) for x in (x0, (x0 + x1) / 2, x1) if (x, y) != (128, 140)]
+    return [
+        f'<circle cx="128" cy="140" r="52" fill="{p.main}"/>',
+        f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{p.shade}" stroke-width="6"/>',
+        stroke(f"M128 {y0}V58", p.shade, 6),
+        *(f'<rect x="{n(x - h)}" y="{n(y - h)}" width="{2 * h}" height="{2 * h}" rx="5" fill="{p.light}" '
+          f'stroke="{p.shade}" stroke-width="5"/>' for x, y in handles),
+        f'<circle cx="128" cy="46" r="13" fill="{p.accent}"/>',
+    ]
+
+
+def pencil(tip, length, half, p):
+    """A pencil whose tip is at `tip`, its body rising to the upper right at 45 degrees: lead, wood, the
+    body in the accent and its end in deep."""
+    ux, uy = math.sqrt(0.5), -math.sqrt(0.5)
+    vx, vy = -uy, ux
+
+    def at(s, w):
+        return (tip[0] + ux * s + vx * w, tip[1] + uy * s + vy * w)
+
+    cone, lead, end = length * 0.27, length * 0.1, length * 0.16
+    return [
+        poly([at(0, 0), at(cone, half), at(cone, -half)], p.light),
+        poly([at(0, 0), at(lead, half * lead / cone), at(lead, -half * lead / cone)], p.deep),
+        poly([at(cone, half), at(length - end, half), at(length - end, -half), at(cone, -half)], p.accent),
+        # The end, rounded: a quarter of its width for the radius.
+        f'<path d="M{pt(at(length - end, half))}L{pt(at(length - half / 2, half))}'
+        f'A{n(half / 2)} {n(half / 2)} 0 0 0 {pt(at(length, half / 2))}L{pt(at(length, -half / 2))}'
+        f'A{n(half / 2)} {n(half / 2)} 0 0 0 {pt(at(length - half / 2, -half))}L{pt(at(length - end, -half))}Z" '
+        f'fill="{p.deep}"/>',
+    ]
+
+
+def draw_pencil(p):
+    # A shape, and the connector the pencil is drawing out of it, ending under the pencil's tip.
+    tip = (52, 188)
+    return [
+        f'<rect x="152" y="154" width="68" height="68" rx="14" fill="{p.main}"/>',
+        stroke(f"M152 {tip[1]}H{tip[0] + 8}", p.shade, 12),
+        *pencil(tip, 196, 22, p),
+    ]
+
+
+def uml_class(x, y, w, h, p):
+    """A UML class: its name compartment in shade, then two compartments of one member each, split by a rule."""
+    r, head = 12, 26
+    return [
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{p.main}"/>',
+        f'<path d="M{x} {y + r}A{r} {r} 0 0 1 {x + r} {y}H{x + w - r}A{r} {r} 0 0 1 {x + w} {y + r}V{y + head}'
+        f'H{x}Z" fill="{p.shade}"/>',
+        f'<rect x="{x + 12}" y="{y + 36}" width="{w - 30}" height="10" rx="5" fill="{p.deep}"/>',
+        f'<rect x="{x}" y="{y + 56}" width="{w}" height="5" fill="{p.shade}"/>',
+        f'<rect x="{x + 12}" y="{y + 70}" width="{w - 44}" height="10" rx="5" fill="{p.deep}"/>',
+    ]
+
+
+def draw_class_diagram(p):
+    # The child class, below on the left, inherits from the parent above on the right: the line leaves the
+    # child's side and climbs to the parent, where the hollow head points up at it.
+    head, half = 28, 18
+    return [
+        *uml_class(132, 36, 88, 92, p),
+        *uml_class(36, 128, 88, 92, p),
+        stroke(f"M124 176H176V{128 + head}", p.shade, 10),
+        f'<path d="M176 128L{176 + half} {128 + head}H{176 - half}Z" fill="none" stroke="{p.accent}" '
+        f'stroke-width="8" stroke-linejoin="round"/>',
+    ]
+
+
+def draw_page(p):
+    # An .edraw page: a step, a decision in the accent, and a second step, joined by connectors.
+    return [
+        *page(p),
+        f'<rect x="84" y="70" width="56" height="34" rx="8" fill="{p.light}"/>',
+        stroke("M112 104V136", p.light, 8),
+        poly([(112, 130), (140, 158), (112, 186), (84, 158)], p.accent),
+        stroke("M140 158H156V176", p.light, 8),
+        f'<rect x="132" y="176" width="48" height="24" rx="6" fill="{p.light}"/>',
+    ]
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -887,6 +1007,18 @@ APPS = [
             ("D", "Calendar", "A calendar page, the due day in the accent and ticked.", tracker_calendar),
             ("E", "Progress", "A ring three quarters done round an accent tick.", tracker_progress),
             ("F", "Stack", "Project, topic and task stacked, the task ticked in the accent.", tracker_stack),
+        ],
+    },
+    {
+        "key": "draw", "prefix": "DR", "name": "Enigma.Draw",
+        "about": "A diagram editor: shapes, connectors, flowcharts and UML class diagrams.",
+        "shapes": [
+            ("A", "Flowchart", "A start, a decision in the accent, and the two steps it branches to.", draw_flowchart),
+            ("B", "Shapes", "The shape palette's basics overlapping, the triangle in front in the accent.", draw_shapes),
+            ("C", "Selection", "A shape in its selection frame, the rotate handle in the accent.", draw_selection),
+            ("D", "Pencil", "A pencil in the accent drawing a connector out of a shape.", draw_pencil),
+            ("E", "Class diagram", "Two UML classes, the child inheriting from the parent: a hollow head in the accent.", draw_class_diagram),
+            ("F", "Diagram page", "A diagram file: a page holding a small flowchart, its decision in the accent.", draw_page),
         ],
     },
 ]

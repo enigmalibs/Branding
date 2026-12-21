@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DR-E1: Enigma.Draw, Class diagram, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="132" y="36" width="88" height="92" rx="12" fill="#3574F0"/>
+  <path d="M132 48A12 12 0 0 1 144 36H208A12 12 0 0 1 220 48V62H132Z" fill="#2558C4"/>
+  <rect x="144" y="72" width="58" height="10" rx="5" fill="#2D56A8"/>
+  <rect x="132" y="92" width="88" height="5" fill="#2558C4"/>
+  <rect x="144" y="106" width="44" height="10" rx="5" fill="#2D56A8"/>
+  <rect x="36" y="128" width="88" height="92" rx="12" fill="#3574F0"/>
+  <path d="M36 140A12 12 0 0 1 48 128H112A12 12 0 0 1 124 140V154H36Z" fill="#2558C4"/>
+  <rect x="48" y="164" width="58" height="10" rx="5" fill="#2D56A8"/>
+  <rect x="36" y="184" width="88" height="5" fill="#2558C4"/>
+  <rect x="48" y="198" width="44" height="10" rx="5" fill="#2D56A8"/>
+  <path d="M124 176H176V156" fill="none" stroke="#2558C4" stroke-width="10"/>
+  <path d="M176 128L194 156H158Z" fill="none" stroke="#3FB950" stroke-width="8" stroke-linejoin="round"/>
+</svg>

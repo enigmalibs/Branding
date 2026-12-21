@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Draw application icon without the tile, filling the frame (final3): DR-A2 in Branding/Apps/preview.html, Flowchart in the Soft palette.
+  The tile-free drawing scaled by 1.2174 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
+  The master for the 40 px frames and up; the 16 to 32 px frames come from enigma-draw-small.svg, simplified for their size.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g transform="translate(-27.8261 -27.8261) scale(1.2174)">
+    <rect x="82" y="36" width="92" height="36" rx="18" fill="#6A9BF4"/>
+    <path d="M128 72V78" fill="none" stroke="#4F7FDB" stroke-width="12"/>
+    <path d="M128 94L115 78L141 78Z" fill="#4F7FDB"/>
+    <path d="M128 94L166 132L128 170L90 132Z" fill="#63C77D"/>
+    <path d="M90 132H66V166" fill="none" stroke="#4F7FDB" stroke-width="12"/>
+    <path d="M166 132H190V166" fill="none" stroke="#4F7FDB" stroke-width="12"/>
+    <path d="M66 182L53 166L79 166Z" fill="#4F7FDB"/>
+    <path d="M190 182L177 166L203 166Z" fill="#4F7FDB"/>
+    <rect x="36" y="182" width="60" height="38" rx="9" fill="#6A9BF4"/>
+    <rect x="160" y="182" width="60" height="38" rx="9" fill="#6A9BF4"/>
+  </g>
+</svg>
