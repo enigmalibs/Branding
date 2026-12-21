@@ -783,6 +783,57 @@ def tracker_stack(p):
     ]
 
 
+# --- Enigma.Draw ----------------------------------------------------------------------------------
+# Drawn without the tile's colour, like Enigma.WorkTracker, so export.py takes any of them as is.
+
+def arrow_head(x, y, dx, dy, length, half, color):
+    """A filled arrowhead whose tip is at (x, y), pointing along the unit direction (dx, dy)."""
+    bx, by = x - dx * length, y - dy * length
+    return poly([(x, y), (bx - dy * half, by + dx * half), (bx + dy * half, by - dx * half)], color)
+
+
+def draw_flowchart(p):
+    # Start, a decision, and the two steps it branches to. The connectors stop where their heads begin.
+    line, head, half = 12, 16, 13
+    return [
+        f'<rect x="82" y="36" width="92" height="36" rx="18" fill="{p.main}"/>',
+        stroke(f"M128 72V{94 - head}", p.shade, line),
+        arrow_head(128, 94, 0, 1, head, half, p.shade),
+        poly([(128, 94), (166, 132), (128, 170), (90, 132)], p.accent),
+        stroke(f"M90 132H66V{182 - head}", p.shade, line),
+        stroke(f"M166 132H190V{182 - head}", p.shade, line),
+        arrow_head(66, 182, 0, 1, head, half, p.shade),
+        arrow_head(190, 182, 0, 1, head, half, p.shade),
+        f'<rect x="36" y="182" width="60" height="38" rx="9" fill="{p.main}"/>',
+        f'<rect x="160" y="182" width="60" height="38" rx="9" fill="{p.main}"/>',
+    ]
+
+
+def draw_shapes(p):
+    # The shape palette's basics, overlapping: a square behind, a circle, and the triangle in front.
+    return [
+        f'<rect x="38" y="42" width="100" height="100" rx="16" fill="{p.shade}"/>',
+        f'<circle cx="166" cy="102" r="54" fill="{p.main}"/>',
+        # Rounded by a stroke of its own colour.
+        f'<path d="M128 112L196 212H60Z" fill="{p.accent}" stroke="{p.accent}" stroke-width="16" stroke-linejoin="round"/>',
+    ]
+
+
+def draw_selection(p):
+    # A circle in its selection frame: a handle on each corner and side, the rotate handle above. The handles
+    # are light with a rim of main, so they read on a light desktop as on the tile.
+    x0, y0, x1, y1, h = 62, 74, 194, 206, 11
+    handles = [(x, y) for y in (y0, (y0 + y1) / 2, y1) for x in (x0, (x0 + x1) / 2, x1) if (x, y) != (128, 140)]
+    return [
+        f'<circle cx="128" cy="140" r="52" fill="{p.main}"/>',
+        f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{p.shade}" stroke-width="6"/>',
+        stroke(f"M128 {y0}V58", p.shade, 6),
+        *(f'<rect x="{n(x - h)}" y="{n(y - h)}" width="{2 * h}" height="{2 * h}" rx="5" fill="{p.light}" '
+          f'stroke="{p.shade}" stroke-width="5"/>' for x, y in handles),
+        f'<circle cx="128" cy="46" r="13" fill="{p.accent}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -887,6 +938,15 @@ APPS = [
             ("D", "Calendar", "A calendar page, the due day in the accent and ticked.", tracker_calendar),
             ("E", "Progress", "A ring three quarters done round an accent tick.", tracker_progress),
             ("F", "Stack", "Project, topic and task stacked, the task ticked in the accent.", tracker_stack),
+        ],
+    },
+    {
+        "key": "draw", "prefix": "DR", "name": "Enigma.Draw",
+        "about": "A diagram editor: shapes, connectors, flowcharts and UML class diagrams.",
+        "shapes": [
+            ("A", "Flowchart", "A start, a decision in the accent, and the two steps it branches to.", draw_flowchart),
+            ("B", "Shapes", "The shape palette's basics overlapping, the triangle in front in the accent.", draw_shapes),
+            ("C", "Selection", "A shape in its selection frame, the rotate handle in the accent.", draw_selection),
         ],
     },
 ]

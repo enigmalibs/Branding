@@ -1,6 +1,6 @@
 # FEATURE-6B94 — Draw app icon variants
 
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** FEATURE
 **Branch:** feature/feature-6b94-phase01-flowchart-shapes-selection, feature/feature-6b94-phase02-pencil-class-page
 **Run:** feature/2026-12-21-draw-icon-variants
@@ -59,7 +59,7 @@ shapes is a flowchart (the draft's one requirement). Exporting the pick (master 
 
 ### PHASE01 — Flowchart, shapes and selection
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: a `# --- Enigma.Draw` section with the drawings of shapes A–C; the `draw` entry last in
