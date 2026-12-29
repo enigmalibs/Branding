@@ -174,6 +174,14 @@ def tasks_small_live(p):
     return out
 
 
+def core_small_live(p):
+    # Three bytes by three, not four by four: with cells of 4 grid steps, 1 step apart, they span LIVE on the
+    # grid, which no four cells can. The diagonal still runs from corner to corner.
+    return [f'<rect x="{16 + col * 80}" y="{16 + row * 80}" width="64" height="64" rx="14" '
+            f'fill="{p.accent if row == col else p.main if col > row else p.shade}"/>'
+            for row in range(3) for col in range(3)]
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -188,6 +196,7 @@ CHOSEN = [
     ("work-tracker", "C", 2, "enigma-work-tracker", work_tracker_small_live),
     ("draw", "A", 2, "enigma-draw", draw_small_live),
     ("tasks", "A", 2, "enigma-tasks", tasks_small_live),
+    ("core", "C", 2, "enigma-core", core_small_live),
 ]
 
 

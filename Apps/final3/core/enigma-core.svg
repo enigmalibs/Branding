@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Core application icon without the tile, filling the frame (final3): CO-C2 in Branding/Apps/preview.html, Cipher block in the Soft palette.
+  The tile-free drawing scaled by 1.2308 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
+  The master for the 40 px frames and up; the 16 to 32 px frames come from enigma-core-small.svg, simplified for their size.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g transform="translate(-29.5385 -29.5385) scale(1.2308)">
+    <rect x="37" y="37" width="38" height="38" rx="10" fill="#63C77D"/>
+    <rect x="85" y="37" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="133" y="37" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="181" y="37" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="37" y="85" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="85" y="85" width="38" height="38" rx="10" fill="#63C77D"/>
+    <rect x="133" y="85" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="181" y="85" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="37" y="133" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="85" y="133" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="133" y="133" width="38" height="38" rx="10" fill="#63C77D"/>
+    <rect x="181" y="133" width="38" height="38" rx="10" fill="#6A9BF4"/>
+    <rect x="37" y="181" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="85" y="181" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="133" y="181" width="38" height="38" rx="10" fill="#4F7FDB"/>
+    <rect x="181" y="181" width="38" height="38" rx="10" fill="#63C77D"/>
+  </g>
+</svg>
