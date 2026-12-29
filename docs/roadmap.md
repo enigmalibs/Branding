@@ -10,3 +10,6 @@
 | FEATURE-6B94 | Draw app icon variants                 | DONE   | docs/plan/FEATURE-6B94.md |
 | - PHASE01    | Flowchart, shapes and selection        | DONE   | (in FEATURE-6B94.md)      |
 | - PHASE02    | Pencil, class diagram and diagram page | DONE   | (in FEATURE-6B94.md)      |
+| FEATURE-60D4 | Core library icon variants             | TODO   | docs/plan/FEATURE-60D4.md |
+| - PHASE01    | Padlock, key pair and cipher block     | TODO   | (in FEATURE-60D4.md)      |
+| - PHASE02    | Fingerprint, lattice and one-time code | TODO   | (in FEATURE-60D4.md)      |
