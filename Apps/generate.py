@@ -991,6 +991,113 @@ def tasks_bag(p):
     ]
 
 
+# --- Enigma.Core ----------------------------------------------------------------------------------
+# A cryptography library: each shape is one thing it does. Drawn without the tile's colour, like
+# Enigma.WorkTracker, so export.py takes any of them as is.
+
+def keyhole_d(cx, cy, r, half, bottom):
+    """A keyhole as path data: a circle at (cx, cy) running into a slot that widens to `half` at `bottom`."""
+    neck = r * 0.5
+    y = cy + math.sqrt(r * r - neck * neck)
+    return (f"M{n(cx - neck)} {n(y)}A{n(r)} {n(r)} 0 1 1 {n(cx + neck)} {n(y)}"
+            f"L{n(cx + half)} {n(bottom)}H{n(cx - half)}Z")
+
+
+def core_padlock(p):
+    # The keyhole is cut out of the disc and of the body under it.
+    hole = keyhole_d(128, 156, 13, 11, 188)
+    return [
+        stroke("M84 120V88A44 44 0 0 1 172 88V120", p.shade, 24),
+        f'<path d="{rounded_rect_d(48, 108, 160, 112, 26)}{hole}" fill="{p.main}" fill-rule="evenodd"/>',
+        f'<path d="{circle_d(128, 164, 40)}{hole}" fill="{p.accent}" fill-rule="evenodd"/>',
+    ]
+
+
+def crossed_key(deg, color, gap=0):
+    """A key through (128, 122), its bow at the bottom before it turns by `deg`, its teeth on the outer side.
+    `gap` leaves its shaft open that far on each side of that point, for the other key to pass."""
+    bow, r, half, end = 76, 38, 12, 98
+    neck = bow - r + 4
+    shaft = [(-end, -gap), (gap, neck)] if gap else [(-end, neck)]
+    return [
+        f'<g transform="translate(128 122) rotate({deg})">',
+        f'<path d="{circle_d(0, bow, r)}{circle_d(0, bow + 6, 14)}" fill="{color}" fill-rule="evenodd"/>',
+        *(f'<rect x="{-half}" y="{a}" width="{2 * half}" height="{b - a}" fill="{color}"/>' for a, b in shaft),
+        *(f'<rect x="{0 if deg > 0 else -half - w}" y="{y}" width="{half + w}" height="18" fill="{color}"/>'
+          for y, w in ((-end, 22), (30 - end, 16))),
+        "</g>",
+    ]
+
+
+def core_key_pair(p):
+    # The public key, in the accent, passes over the private one.
+    return crossed_key(-45, p.main, 20) + crossed_key(45, p.accent)
+
+
+def core_cipher_block(p):
+    # AES's state, four bytes by four. ShiftRows gathers the diagonal into one column.
+    size, pitch = 38, 48
+    return [f'<rect x="{37 + col * pitch}" y="{37 + row * pitch}" width="{size}" height="{size}" rx="10" '
+            f'fill="{p.accent if row == col else p.main if col > row else p.shade}"/>'
+            for row in range(4) for col in range(4)]
+
+
+def core_fingerprint(p):
+    # Four ridges 26 apart round one centre, broken where a finger's ridges break; the loop is in the accent.
+    cx, cy, width = 128, 122, 15
+
+    def arch(r, start, end, left=None, right=None):
+        # An arc over the top, 180 to 360 degrees at most, with a leg down to y = left or right at a full end.
+        a, b = ((cx + r * math.cos(math.radians(t)), cy + r * math.sin(math.radians(t))) for t in (start, end))
+        return ((f"M{pt(a)}" if left is None else f"M{n(cx - r)} {left}V{cy}")
+                + f"A{r} {r} 0 0 1 {pt(b)}" + ("" if right is None else f"V{right}"))
+
+    return [
+        stroke(arch(78, 180, 222, left=158) + arch(78, 246, 360, right=170), p.main, width, "round"),
+        stroke(arch(52, 180, 318, left=194) + f"M{cx + 52} 128V196", p.main, width, "round"),
+        stroke(arch(26, 180, 360, left=210, right=166), p.accent, width, "round"),
+        stroke(f"M{cx} 124V212M{cx + 26} 194V208", p.main, width, "round"),
+    ]
+
+
+def core_lattice(p):
+    # Nine points of a lattice, and a short vector from the middle one to a neighbour that no line joins to it.
+    b1, b2, r = (58, 0), (20, 64), 16
+
+    def at(i, j):
+        return (128 + i * b1[0] + j * b2[0], 128 + i * b1[1] + j * b2[1])
+
+    lines = "".join(f"M{pt(at(-1, k))}L{pt(at(1, k))}M{pt(at(k, -1))}L{pt(at(k, 1))}" for k in (-1, 0, 1))
+    start, goal = at(0, 0), at(1, -1)
+    length, head = math.dist(start, goal), 30
+    dx, dy = (goal[0] - start[0]) / length, (goal[1] - start[1]) / length
+
+    def along(d):
+        return (start[0] + dx * d, start[1] + dy * d)
+
+    # The arrow's tip touches the goal's rim.
+    tip = along(length - r)
+    return [
+        stroke(lines, p.shade, 8),
+        *(f'<circle cx="{n(x)}" cy="{n(y)}" r="{r}" fill="{p.main}"/>'
+          for x, y in (at(i, j) for j in (-1, 0, 1) for i in (-1, 0, 1) if (i, j) != (0, 0))),
+        f'<circle cx="{start[0]}" cy="{start[1]}" r="{r}" fill="{p.accent}"/>',
+        stroke(f"M{pt(start)}L{pt(along(length - r - head + 1))}", p.accent, 14),
+        arrow_head(*tip, dx, dy, head, 20, p.accent),
+    ]
+
+
+def core_one_time_code(p):
+    # Six masked digits; the ring round them runs down clockwise from the top, the time left in the accent.
+    r, left = 80, math.radians(-90 + 130)
+    end = (128 + r * math.cos(left), 128 + r * math.sin(left))
+    return [
+        f'<circle cx="128" cy="128" r="{r}" fill="none" stroke="{p.shade}" stroke-width="20"/>',
+        stroke(f"M{pt(end)}A{r} {r} 0 1 1 128 {128 - r}", p.accent, 20, "round"),
+        *(f'<circle cx="{x}" cy="{y}" r="14" fill="{p.main}"/>' for y in (107, 149) for x in (88, 128, 168)),
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1119,6 +1226,18 @@ APPS = [
             ("D", "Suitcase", "The packing list: a suitcase with a tick on an accent badge.", tasks_suitcase),
             ("E", "Reuse", "Two arrows round an accent tick: the list goes round again.", tasks_reuse),
             ("F", "Shopping bag", "The shopping list: a bag ticked in the accent.", tasks_bag),
+        ],
+    },
+    {
+        "key": "core", "prefix": "CO", "name": "Enigma.Core",
+        "about": "A .NET cryptography library: ciphers, RSA and post-quantum keys, certificates, hashing and one-time passwords.",
+        "shapes": [
+            ("A", "Padlock", "Encryption: a closed padlock, its keyhole on an accent disc.", core_padlock),
+            ("B", "Key pair", "RSA's two keys crossed: the private one, and the public one in the accent.", core_key_pair),
+            ("C", "Cipher block", "A block cipher at work: AES's sixteen bytes, the diagonal it shifts into a column in the accent.", core_cipher_block),
+            ("D", "Fingerprint", "Hashing: a digest is data's fingerprint, one ridge in the accent.", core_fingerprint),
+            ("E", "Lattice", "Post-quantum keys: a lattice, and the short vector that is hard to find in the accent.", core_lattice),
+            ("F", "One-time code", "Six masked digits in a countdown ring, the time left in the accent.", core_one_time_code),
         ],
     },
 ]

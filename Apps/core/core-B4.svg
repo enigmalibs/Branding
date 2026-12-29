@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- CO-B4: Enigma.Core, Key pair, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <g transform="translate(128 122) rotate(-45)">
+  <path d="M-38 76A38 38 0 1 0 38 76A38 38 0 1 0 -38 76ZM-14 82A14 14 0 1 0 14 82A14 14 0 1 0 -14 82Z" fill="#B8A6F2" fill-rule="evenodd"/>
+  <rect x="-12" y="-98" width="24" height="78" fill="#B8A6F2"/>
+  <rect x="-12" y="20" width="24" height="22" fill="#B8A6F2"/>
+  <rect x="-34" y="-98" width="34" height="18" fill="#B8A6F2"/>
+  <rect x="-28" y="-68" width="28" height="18" fill="#B8A6F2"/>
+  </g>
+  <g transform="translate(128 122) rotate(45)">
+  <path d="M-38 76A38 38 0 1 0 38 76A38 38 0 1 0 -38 76ZM-14 82A14 14 0 1 0 14 82A14 14 0 1 0 -14 82Z" fill="#FFB894" fill-rule="evenodd"/>
+  <rect x="-12" y="-98" width="24" height="140" fill="#FFB894"/>
+  <rect x="0" y="-98" width="34" height="18" fill="#FFB894"/>
+  <rect x="0" y="-68" width="28" height="18" fill="#FFB894"/>
+  </g>
+</svg>
