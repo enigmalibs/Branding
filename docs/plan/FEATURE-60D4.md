@@ -1,6 +1,6 @@
 # FEATURE-60D4 — Core library icon variants
 
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** FEATURE
 **Branch:** feature/feature-60d4-phase01-padlock-keypair-block, feature/feature-60d4-phase02-fingerprint-lattice-otp
 **Run:** feature/2026-12-29-core-icon-variants
@@ -55,7 +55,7 @@ the user's next request.
 
 ### PHASE01 — Padlock, key pair and cipher block
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: a `# --- Enigma.Core` section with the drawings of shapes A–C; the `core` entry last in
