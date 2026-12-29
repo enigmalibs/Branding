@@ -903,6 +903,94 @@ def draw_page(p):
         f'<rect x="132" y="176" width="48" height="24" rx="6" fill="{p.light}"/>',
     ]
 
+
+# --- Enigma.Tasks ---------------------------------------------------------------------------------
+# Drawn without the tile's colour, like Enigma.WorkTracker, so export.py takes any of them as is.
+
+def tick_d(x, y, size, width):
+    """The outline of tick(x, y, size, ..., width) as path data, to cut a tick out of an even-odd path."""
+    half, short, long, k = width / 2, size * 0.45 * math.sqrt(2), size * math.sqrt(2), math.sqrt(0.5)
+
+    def at(u, v):
+        # u runs along the short arm, down to the corner; v along the long arm, up from it.
+        return pt((x + (u + v) * k, y + (u - v) * k))
+
+    arc = f"A{n(half)} {n(half)} 0 0 0 "
+    return (f"M{at(-short, -half)}L{at(0, -half)}{arc}{at(half, 0)}L{at(half, long)}{arc}{at(-half, long)}"
+            f"L{at(-half, half)}L{at(-short, half)}{arc}{at(-short, -half)}Z")
+
+
+def tasks_checklist(p):
+    # Three items without a sheet: the ticks and the open box's middle are cut out.
+    out = []
+    for i, (y, w) in enumerate(((36, 116), (102, 88), (168, 104))):
+        box = rounded_rect_d(36, y, 52, 52, 14)
+        hole = tick_d(57, y + 37, 18, 10) if i < 2 else rounded_rect_d(47, y + 11, 30, 30, 5)
+        out += [f'<path d="{box}{hole}" fill="{p.accent if i < 2 else p.main}" fill-rule="evenodd"/>',
+                f'<rect x="104" y="{y + 14}" width="{w}" height="24" rx="12" fill="{p.main}"/>']
+    return out
+
+
+def tasks_category(p):
+    # A category as the application shows it: a card, its name in the heading, its items below.
+    out = [
+        f'<rect x="44" y="36" width="168" height="184" rx="20" fill="{p.main}"/>',
+        f'<path d="M64 36H192A20 20 0 0 1 212 56V84H44V56A20 20 0 0 1 64 36Z" fill="{p.shade}"/>',
+        f'<rect x="64" y="53" width="76" height="14" rx="7" fill="{p.light}"/>',
+    ]
+    for i, (y, w) in enumerate(((112, 84), (150, 60), (188, 76))):
+        out.append(f'<rect x="108" y="{y - 6}" width="{w}" height="12" rx="6" fill="{p.deep}"/>')
+        out.append(tick(75, y + 9, 18, p.accent, 11) if i < 2 else
+                   f'<rect x="67" y="{y - 10}" width="20" height="20" rx="5" fill="none" stroke="{p.deep}" stroke-width="7"/>')
+    return out
+
+
+def tasks_checkbox(p):
+    # The box is open at its upper right corner, where the tick's long arm leaves it.
+    return [
+        stroke("M150 54H78A28 28 0 0 0 50 82V178A28 28 0 0 0 78 206H174A28 28 0 0 0 202 178V136", p.main, 28, "round"),
+        tick(120, 152, 86, p.accent, 30),
+    ]
+
+
+def tasks_suitcase(p):
+    # The tick is cut out of the badge and of the suitcase under it.
+    mark = tick_d(119, 163, 30, 14)
+    return [
+        stroke("M94 84V62A18 18 0 0 1 112 44H144A18 18 0 0 1 162 62V84", p.shade, 16),
+        *(f'<rect x="{x}" y="200" width="28" height="20" rx="8" fill="{p.deep}"/>' for x in (60, 168)),
+        f'<path d="{rounded_rect_d(36, 76, 184, 136, 24)}{mark}" fill="{p.main}" fill-rule="evenodd"/>',
+        *(f'<rect x="{x}" y="76" width="16" height="136" fill="{p.shade}"/>' for x in (60, 180)),
+        f'<path d="{circle_d(128, 146, 40)}{mark}" fill="{p.accent}" fill-rule="evenodd"/>',
+    ]
+
+
+def tasks_reuse(p):
+    # Two arrows chasing each other clockwise round the tick. Each head's base overlaps its arc's end by a degree.
+    r, half = 78, 23
+    out = []
+
+    def at(deg, radius):
+        a = math.radians(deg)
+        return (128 + radius * math.cos(a), 128 + radius * math.sin(a))
+
+    for start, color in ((194, p.main), (14, p.shade)):
+        end = start + 134
+        out += [stroke(f"M{pt(at(start, r))}A{r} {r} 0 0 1 {pt(at(end, r))}", color, 22),
+                poly([at(end - 1, r - half), at(end - 1, r + half), at(end + 27, r)], color)]
+    return out + [tick(117, 154, 44, p.accent, 24)]
+
+
+def tasks_bag(p):
+    # The handle passes behind the bag's rim and comes down its front, there in deep.
+    return [
+        stroke("M92 108V76A36 36 0 0 1 164 76V108", p.shade, 16, "round"),
+        f'<path d="M66 84H190A14 14 0 0 1 204 97L213 203A16 16 0 0 1 197 220H59A16 16 0 0 1 43 203L52 97A14 14 0 0 1 66 84Z" fill="{p.main}"/>',
+        stroke("M92 84V108M164 84V108", p.deep, 16, "round"),
+        tick(115, 190, 50, p.accent, 22),
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1019,6 +1107,18 @@ APPS = [
             ("D", "Pencil", "A pencil in the accent drawing a connector out of a shape.", draw_pencil),
             ("E", "Class diagram", "Two UML classes, the child inheriting from the parent: a hollow head in the accent.", draw_class_diagram),
             ("F", "Diagram page", "A diagram file: a page holding a small flowchart, its decision in the accent.", draw_page),
+        ],
+    },
+    {
+        "key": "tasks", "prefix": "TK", "name": "Enigma.Tasks",
+        "about": "Lists that get reused, on the desktop and on Android: tick the items off, then reset them for the next time.",
+        "shapes": [
+            ("A", "Checklist", "Three items, two ticked in the accent, one still open.", tasks_checklist),
+            ("B", "Category", "A category's card: its heading, two items ticked in the accent, one still open.", tasks_category),
+            ("C", "Checkbox", "One box, an accent tick breaking out of its corner.", tasks_checkbox),
+            ("D", "Suitcase", "The packing list: a suitcase with a tick on an accent badge.", tasks_suitcase),
+            ("E", "Reuse", "Two arrows round an accent tick: the list goes round again.", tasks_reuse),
+            ("F", "Shopping bag", "The shopping list: a bag ticked in the accent.", tasks_bag),
         ],
     },
 ]

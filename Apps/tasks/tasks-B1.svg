@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TK-B1: Enigma.Tasks, Category, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="44" y="36" width="168" height="184" rx="20" fill="#3574F0"/>
+  <path d="M64 36H192A20 20 0 0 1 212 56V84H44V56A20 20 0 0 1 64 36Z" fill="#2558C4"/>
+  <rect x="64" y="53" width="76" height="14" rx="7" fill="#CFDDFB"/>
+  <rect x="108" y="106" width="84" height="12" rx="6" fill="#2D56A8"/>
+  <path d="M66.9 112.9L75 121L93 103" fill="none" stroke="#3FB950" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="144" width="60" height="12" rx="6" fill="#2D56A8"/>
+  <path d="M66.9 150.9L75 159L93 141" fill="none" stroke="#3FB950" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="108" y="182" width="76" height="12" rx="6" fill="#2D56A8"/>
+  <rect x="67" y="178" width="20" height="20" rx="5" fill="none" stroke="#2D56A8" stroke-width="7"/>
+</svg>

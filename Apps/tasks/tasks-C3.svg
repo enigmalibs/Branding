@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TK-C3: Enigma.Tasks, Checkbox, Sky & Mint -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M150 54H78A28 28 0 0 0 50 82V178A28 28 0 0 0 78 206H174A28 28 0 0 0 202 178V136" fill="none" stroke="#9DC4F5" stroke-width="28" stroke-linecap="round"/>
+  <path d="M81.3 113.3L120 152L206 66" fill="none" stroke="#93DDBA" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
