@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TK-F1: Enigma.Tasks, Shopping bag, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M92 108V76A36 36 0 0 1 164 76V108" fill="none" stroke="#2558C4" stroke-width="16" stroke-linecap="round"/>
+  <path d="M66 84H190A14 14 0 0 1 204 97L213 203A16 16 0 0 1 197 220H59A16 16 0 0 1 43 203L52 97A14 14 0 0 1 66 84Z" fill="#3574F0"/>
+  <path d="M92 84V108M164 84V108" fill="none" stroke="#2D56A8" stroke-width="16" stroke-linecap="round"/>
+  <path d="M92.5 167.5L115 190L165 140" fill="none" stroke="#3FB950" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -162,6 +162,18 @@ def draw_small_live(p):
     ]
 
 
+def tasks_small_live(p):
+    # The three items: boxes of 4 grid steps, 1 step apart, and bars of 2. The ticks, cut out heavier than the
+    # master's, are the only diagonals.
+    out = []
+    for i, (y, w) in enumerate(((16, 144), (96, 112), (176, 128))):
+        box = g.rounded_rect_d(16, y, 64, 64, 12)
+        hole = g.tick_d(42, y + 48, 20, 16) if i < 2 else g.rounded_rect_d(32, y + 16, 32, 32, 4)
+        out += [f'<path d="{box}{hole}" fill="{p.accent if i < 2 else p.main}" fill-rule="evenodd"/>',
+                f'<rect x="96" y="{y + 16}" width="{w}" height="32" rx="8" fill="{p.main}"/>']
+    return out
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -175,6 +187,7 @@ CHOSEN = [
     ("licensing", "A", 2, "enigma-licensing", licensing_small_live),
     ("work-tracker", "C", 2, "enigma-work-tracker", work_tracker_small_live),
     ("draw", "A", 2, "enigma-draw", draw_small_live),
+    ("tasks", "A", 2, "enigma-tasks", tasks_small_live),
 ]
 
 

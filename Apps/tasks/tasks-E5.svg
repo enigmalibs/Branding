@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TK-E5: Enigma.Tasks, Reuse, Mint & Pink -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M52.32 109.13A78 78 0 0 1 194.15 86.67" fill="none" stroke="#93DDBA" stroke-width="22"/>
+  <path d="M174.13 98.04L212.71 72.99L205.7 121.2Z" fill="#93DDBA"/>
+  <path d="M203.68 146.87A78 78 0 0 1 61.85 169.33" fill="none" stroke="#68C29A" stroke-width="22"/>
+  <path d="M81.87 157.96L43.29 183.01L50.3 134.8Z" fill="#68C29A"/>
+  <path d="M97.2 134.2L117 154L161 110" fill="none" stroke="#F4A2C0" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

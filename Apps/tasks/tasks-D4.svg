@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TK-D4: Enigma.Tasks, Suitcase, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M94 84V62A18 18 0 0 1 112 44H144A18 18 0 0 1 162 62V84" fill="none" stroke="#957FE0" stroke-width="16"/>
+  <rect x="60" y="200" width="28" height="20" rx="8" fill="#7F6AC6"/>
+  <rect x="168" y="200" width="28" height="20" rx="8" fill="#7F6AC6"/>
+  <path d="M60 76H196A24 24 0 0 1 220 100V188A24 24 0 0 1 196 212H60A24 24 0 0 1 36 188V100A24 24 0 0 1 60 76ZM100.55 154.45L114.05 167.95A7 7 0 0 0 123.95 167.95L153.95 137.95A7 7 0 0 0 144.05 128.05L119 153.1L110.45 144.55A7 7 0 0 0 100.55 154.45Z" fill="#B8A6F2" fill-rule="evenodd"/>
+  <rect x="60" y="76" width="16" height="136" fill="#957FE0"/>
+  <rect x="180" y="76" width="16" height="136" fill="#957FE0"/>
+  <path d="M88 146A40 40 0 1 0 168 146A40 40 0 1 0 88 146ZM100.55 154.45L114.05 167.95A7 7 0 0 0 123.95 167.95L153.95 137.95A7 7 0 0 0 144.05 128.05L119 153.1L110.45 144.55A7 7 0 0 0 100.55 154.45Z" fill="#FFB894" fill-rule="evenodd"/>
+</svg>
