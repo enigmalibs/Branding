@@ -1,6 +1,6 @@
 # FEATURE-60D4 — Core library icon variants
 
-**Status:** IN PROGRESS
+**Status:** DONE
 **Type:** FEATURE
 **Branch:** feature/feature-60d4-phase01-padlock-keypair-block, feature/feature-60d4-phase02-fingerprint-lattice-otp
 **Run:** feature/2026-12-29-core-icon-variants
@@ -81,7 +81,7 @@ Acceptance criteria:
 
 ### PHASE02 — Fingerprint, lattice and one-time code
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: the drawings of shapes D–F, added to the `core` entry.
