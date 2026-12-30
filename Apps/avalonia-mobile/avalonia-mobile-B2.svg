@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AM-B2: Enigma.Avalonia.Mobile, Dark and light, Soft -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M98 34H158A24 24 0 0 1 182 58V198A24 24 0 0 1 158 222H98A24 24 0 0 1 74 198V58A24 24 0 0 1 98 34ZM116 205H140A4 4 0 0 1 144 209V209A4 4 0 0 1 140 213H116A4 4 0 0 1 112 209V209A4 4 0 0 1 116 205Z" fill="#6A9BF4" fill-rule="evenodd"/>
+  <path d="M167.07 50.93A10 10 0 0 1 170 58V186A10 10 0 0 1 160 196H96A10 10 0 0 1 88.93 193.07L125 119Z" fill="#4A72C4"/>
+  <path d="M88.93 193.07A10 10 0 0 1 86 186V58A10 10 0 0 1 96 48H160A10 10 0 0 1 167.07 50.93Z" fill="#D9E5FC"/>
+  <circle cx="112" cy="84" r="18" fill="#63C77D"/>
+  <path d="M139.84 140.44A20 20 0 1 0 163.56 164.16A17.2 17.2 0 0 1 139.84 140.44Z" fill="#D9E5FC"/>
+</svg>

@@ -208,6 +208,35 @@ def data_encryption_small_live(p):
     ]
 
 
+def avalonia_desktop_small_live(p):
+    # The three panels, 1 grid step apart: a title bar without its buttons, the navigation pane with two items
+    # under the selected one instead of three, and the page. The only curves are the corners.
+    return [
+        f'<path d="M32 32H224A16 16 0 0 1 240 48V64H16V48A16 16 0 0 1 32 32Z" fill="{p.shade}"/>',
+        f'<path d="M16 80H96V224H32A16 16 0 0 1 16 208Z" fill="{p.main}"/>',
+        f'<rect x="32" y="96" width="48" height="32" rx="6" fill="{p.accent}"/>',
+        *(f'<rect x="32" y="{y}" width="48" height="16" fill="{ink(p)}"/>' for y in (144, 176)),
+        f'<path d="M112 80H240V208A16 16 0 0 1 224 224H112Z" fill="{p.main}"/>',
+        f'<rect x="128" y="96" width="96" height="48" rx="6" fill="{p.light}"/>',
+        f'<rect x="128" y="160" width="96" height="16" fill="{ink(p)}"/>',
+        f'<rect x="128" y="192" width="64" height="16" fill="{ink(p)}"/>',
+    ]
+
+
+def avalonia_mobile_small_live(p):
+    # The three panels, 1 grid step apart like the desktop library's: the page keeps its card but not its lines,
+    # which leaves the bottom bar 4 steps, for a selected item 2 steps square.
+    top = "M64 64V40A24 24 0 0 1 88 16H168A24 24 0 0 1 192 40V64Z" + g.rounded_rect_d(112, 32, 32, 16, 4)
+    return [
+        f'<path d="{top}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<rect x="64" y="80" width="128" height="80" fill="{p.main}"/>',
+        f'<rect x="80" y="96" width="96" height="48" rx="6" fill="{p.light}"/>',
+        f'<path d="M64 176H192V216A24 24 0 0 1 168 240H88A24 24 0 0 1 64 216Z" fill="{p.main}"/>',
+        f'<rect x="80" y="192" width="32" height="32" rx="6" fill="{p.accent}"/>',
+        *(f'<rect x="{x}" y="192" width="16" height="32" fill="{ink(p)}"/>' for x in (128, 160)),
+    ]
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -225,6 +254,8 @@ CHOSEN = [
     ("core", "C", 2, "enigma-core", core_small_live),
     ("icons", "A", 2, "enigma-icons", icons_small_live),
     ("data-encryption", "D", 2, "enigma-data-encryption", data_encryption_small_live),
+    ("avalonia-desktop", "A", 2, "enigma-avalonia-desktop", avalonia_desktop_small_live),
+    ("avalonia-mobile", "A", 2, "enigma-avalonia-mobile", avalonia_mobile_small_live),
 ]
 
 

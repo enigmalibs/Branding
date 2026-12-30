@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AM-E3: Enigma.Avalonia.Mobile, Roller, Sky & Mint -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M56 100V56A22 22 0 0 1 78 34H134A22 22 0 0 1 156 56V100ZM94.5 46H117.5A4.5 4.5 0 0 1 122 50.5V50.5A4.5 4.5 0 0 1 117.5 55H94.5A4.5 4.5 0 0 1 90 50.5V50.5A4.5 4.5 0 0 1 94.5 46Z" fill="#93DDBA" fill-rule="evenodd"/>
+  <path d="M56 154H156V200A22 22 0 0 1 134 222H78A22 22 0 0 1 56 200ZM94.5 202H117.5A4.5 4.5 0 0 1 122 206.5V206.5A4.5 4.5 0 0 1 117.5 211H94.5A4.5 4.5 0 0 1 90 206.5V206.5A4.5 4.5 0 0 1 94.5 202Z" fill="#9DC4F5" fill-rule="evenodd"/>
+  <path d="M160 127H200V164" fill="none" stroke="#5F8BCB" stroke-width="13" stroke-linejoin="round"/>
+  <rect x="44" y="108" width="124" height="38" rx="10" fill="#74A3E6"/>
+  <rect x="187" y="156" width="26" height="66" rx="10" fill="#74A3E6"/>
+</svg>

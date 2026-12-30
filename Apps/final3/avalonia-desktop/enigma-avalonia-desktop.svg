@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Avalonia.Desktop application icon without the tile, filling the frame (final3): AD-A2 in Branding/Apps/preview.html, Shell in the Soft palette.
+  The tile-free drawing scaled by 1.2174 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
+  The master for the 40 px frames and up; the 16 to 32 px frames come from enigma-avalonia-desktop-small.svg, simplified for their size.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g transform="translate(-27.8261 -27.8261) scale(1.2174)">
+    <path d="M52 46H204A16 16 0 0 1 220 62V78H36V62A16 16 0 0 1 52 46ZM161 62A5 5 0 1 0 171 62A5 5 0 1 0 161 62ZM179 62A5 5 0 1 0 189 62A5 5 0 1 0 179 62ZM197 62A5 5 0 1 0 207 62A5 5 0 1 0 197 62Z" fill="#4F7FDB" fill-rule="evenodd"/>
+    <path d="M36 86H100V210H52A16 16 0 0 1 36 194Z" fill="#6A9BF4"/>
+    <rect x="46" y="98" width="44" height="22" rx="7" fill="#63C77D"/>
+    <rect x="46" y="132" width="44" height="14" rx="5" fill="#4A72C4"/>
+    <rect x="46" y="156" width="44" height="14" rx="5" fill="#4A72C4"/>
+    <rect x="46" y="180" width="44" height="14" rx="5" fill="#4A72C4"/>
+    <path d="M108 86H220V194A16 16 0 0 1 204 210H108Z" fill="#6A9BF4"/>
+    <rect x="122" y="100" width="84" height="44" rx="8" fill="#D9E5FC"/>
+    <rect x="122" y="156" width="84" height="12" rx="4" fill="#4A72C4"/>
+    <rect x="122" y="178" width="56" height="12" rx="4" fill="#4A72C4"/>
+  </g>
+</svg>

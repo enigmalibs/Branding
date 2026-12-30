@@ -1272,6 +1272,207 @@ def encryption_hybrid(p):
                                  (lens, p.accent))]
 
 
+# --- Enigma.Avalonia.Desktop ----------------------------------------------------------------------
+# A control library for desktop applications. Drawn without the tile's colour, like Enigma.WorkTracker, so
+# export.py takes any of them as is; light stays inside the drawings, as it vanishes on a light desktop.
+
+def crescent_d(cx, cy, r):
+    """A moon as path data: the disc (cx, cy, r) minus a slightly smaller one to its upper right."""
+    bite, q = r * 0.86, math.sqrt(0.5)
+    d = r * 0.735
+    along = (r * r - bite * bite + d * d) / (2 * d)
+    across = math.sqrt(r * r - along * along)
+    a, b = (((along + s * across) * q + cx, (s * across - along) * q + cy) for s in (-1, 1))
+    return f"M{pt(a)}A{n(r)} {n(r)} 0 1 0 {pt(b)}A{n(bite)} {n(bite)} 0 0 1 {pt(a)}Z"
+
+
+def dark_light_screen(x, y, w, h, r, sun, moon, size, p):
+    """A screen showing the theme's two variants: light with an accent sun above its rising diagonal, dark
+    with a moon below. `sun` and `moon` are their centres, `size` the sun's radius."""
+    # Each half has its own outer edge, so neither shows round the other; the dark one reaches under the light
+    # one along the diagonal, so that the seam between them does not show the body.
+    k = r * (1 - math.sqrt(0.5))
+    right, left, under = pt((x + w - k, y + k)), pt((x + k, y + h - k)), pt((x + w / 2 - 3, y + h / 2 - 3))
+    dark = (f"M{right}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}A{r} {r} 0 0 1 {x + w - r} {y + h}"
+            f"H{x + r}A{r} {r} 0 0 1 {left}L{under}Z")
+    light = (f"M{left}A{r} {r} 0 0 1 {x} {y + h - r}V{y + r}A{r} {r} 0 0 1 {x + r} {y}"
+             f"H{x + w - r}A{r} {r} 0 0 1 {right}Z")
+    return [
+        f'<path d="{dark}" fill="{p.deep}"/>',
+        f'<path d="{light}" fill="{p.light}"/>',
+        f'<circle cx="{sun[0]}" cy="{sun[1]}" r="{size}" fill="{p.accent}"/>',
+        f'<path d="{crescent_d(*moon, size + 2)}" fill="{p.light}"/>',
+    ]
+
+
+def desktop_shell(p):
+    # Three panels, apart where Enigma.TextEditor's window is one: the title bar, the navigation pane, the page.
+    bar = "M52 46H204A16 16 0 0 1 220 62V78H36V62A16 16 0 0 1 52 46Z" + "".join(
+        circle_d(x, 62, 5) for x in (166, 184, 202))
+    return [
+        f'<path d="{bar}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<path d="M36 86H100V210H52A16 16 0 0 1 36 194Z" fill="{p.main}"/>',
+        f'<rect x="46" y="98" width="44" height="22" rx="7" fill="{p.accent}"/>',
+        *(f'<rect x="46" y="{y}" width="44" height="14" rx="5" fill="{p.deep}"/>' for y in (132, 156, 180)),
+        f'<path d="M108 86H220V194A16 16 0 0 1 204 210H108Z" fill="{p.main}"/>',
+        f'<rect x="122" y="100" width="84" height="44" rx="8" fill="{p.light}"/>',
+        f'<rect x="122" y="156" width="84" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="122" y="178" width="56" height="12" rx="4" fill="{p.deep}"/>',
+    ]
+
+
+def desktop_dark_light(p):
+    return [
+        f'<rect x="112" y="170" width="32" height="34" fill="{p.shade}"/>',
+        f'<rect x="80" y="198" width="96" height="16" rx="8" fill="{p.main}"/>',
+        f'<rect x="34" y="42" width="188" height="136" rx="18" fill="{p.main}"/>',
+        *dark_light_screen(48, 56, 160, 108, 8, (90, 91), (168, 129), 22, p),
+    ]
+
+
+def desktop_docking(p):
+    # DockPosition's five zones: a tabbed pane in the centre, and an edge on each side of it.
+    edges = ((82, 36, 92, 38, p.shade), (182, 82, 38, 92, p.accent), (82, 182, 92, 38, p.shade), (36, 82, 38, 92, p.shade))
+    return [
+        *(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{color}"/>' for x, y, w, h, color in edges),
+        f'<rect x="82" y="82" width="92" height="92" rx="10" fill="{p.main}"/>',
+        f'<rect x="94" y="94" width="36" height="16" rx="6" fill="{p.light}"/>',
+        f'<rect x="136" y="94" width="26" height="16" rx="6" fill="{p.deep}"/>',
+    ]
+
+
+def desktop_ribbon(p):
+    # The selected tab opens into the panel: a large button with its label, then four small ones.
+    panel = ("M34 72A14 14 0 0 1 48 58H86A14 14 0 0 1 100 72V94H208A16 16 0 0 1 224 110V184A16 16 0 0 1 208 200H50"
+             "A16 16 0 0 1 34 184Z")
+    return [
+        *(f'<rect x="{x}" y="62" width="50" height="22" rx="8" fill="{p.shade}"/>' for x in (112, 172)),
+        f'<path d="{panel}" fill="{p.main}"/>',
+        f'<rect x="50" y="74" width="34" height="12" rx="5" fill="{p.deep}"/>',
+        f'<rect x="50" y="110" width="56" height="52" rx="12" fill="{p.accent}"/>',
+        f'<rect x="58" y="172" width="40" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="118" y="110" width="8" height="74" rx="4" fill="{p.shade}"/>',
+        *(f'<rect x="{x}" y="{y}" width="30" height="32" rx="8" fill="{p.light}"/>' for x in (138, 178) for y in (110, 152)),
+    ]
+
+
+def desktop_dialog(p):
+    # The window behind shows above and below the dialog only, which is wider.
+    bar = "M68 40H188A16 16 0 0 1 204 56V84H52V56A16 16 0 0 1 68 40Z" + "".join(circle_d(x, 60, 6) for x in (72, 92, 112))
+    return [
+        f'<path d="{bar}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<path d="M52 198H204V200A16 16 0 0 1 188 216H68A16 16 0 0 1 52 200Z" fill="{p.shade}"/>',
+        f'<rect x="34" y="94" width="188" height="94" rx="16" fill="{p.main}"/>',
+        f'<rect x="50" y="110" width="76" height="14" rx="5" fill="{p.light}"/>',
+        f'<rect x="50" y="132" width="140" height="10" rx="4" fill="{p.deep}"/>',
+        f'<rect x="90" y="152" width="52" height="24" rx="8" fill="{p.deep}"/>',
+        f'<rect x="152" y="152" width="56" height="24" rx="8" fill="{p.accent}"/>',
+    ]
+
+
+def desktop_controls(p):
+    # A switch, its knob cut out, with its label; a slider; a drop-down.
+    return [
+        f'<path d="{rounded_rect_d(36, 38, 100, 52, 26)}{circle_d(110, 64, 17)}" fill="{p.accent}" fill-rule="evenodd"/>',
+        f'<rect x="152" y="55" width="68" height="18" rx="7" fill="{p.shade}"/>',
+        f'<rect x="36" y="119" width="184" height="18" rx="9" fill="{p.shade}"/>',
+        f'<rect x="36" y="119" width="80" height="18" rx="9" fill="{p.main}"/>',
+        f'<circle cx="112" cy="128" r="24" fill="{p.main}"/>',
+        f'<rect x="36" y="166" width="184" height="52" rx="14" fill="{p.main}"/>',
+        f'<rect x="54" y="184" width="76" height="16" rx="6" fill="{p.deep}"/>',
+        stroke("M176 186L188 199L200 186", p.light, 11, "round", "round"),
+    ]
+
+
+# --- Enigma.Avalonia.Mobile -----------------------------------------------------------------------
+# The desktop library's palette for phones, and no controls. Drawn like the desktop library's shapes, two of
+# which have their pair here.
+
+def mobile_screen(p):
+    # desktop_shell on a phone: the same panels, the navigation pane become the bar at the bottom.
+    top = "M74 78V58A24 24 0 0 1 98 34H158A24 24 0 0 1 182 58V78Z" + rounded_rect_d(108, 50, 40, 10, 5)
+    return [
+        f'<path d="{top}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<rect x="74" y="86" width="108" height="84" fill="{p.main}"/>',
+        f'<rect x="86" y="96" width="84" height="32" rx="8" fill="{p.light}"/>',
+        f'<rect x="86" y="138" width="84" height="10" rx="4" fill="{p.deep}"/>',
+        f'<rect x="86" y="154" width="52" height="8" rx="4" fill="{p.deep}"/>',
+        f'<path d="M74 178H182V198A24 24 0 0 1 158 222H98A24 24 0 0 1 74 198Z" fill="{p.main}"/>',
+        f'<rect x="86" y="188" width="32" height="22" rx="7" fill="{p.accent}"/>',
+        *(f'<rect x="{x}" y="191" width="18" height="16" rx="5" fill="{p.deep}"/>' for x in (125, 150)),
+    ]
+
+
+def mobile_dark_light(p):
+    body = rounded_rect_d(74, 34, 108, 188, 24) + rounded_rect_d(112, 205, 32, 8, 4)
+    return [
+        f'<path d="{body}" fill="{p.main}" fill-rule="evenodd"/>',
+        *dark_light_screen(86, 48, 84, 148, 10, (112, 84), (144, 160), 18, p),
+    ]
+
+
+def mobile_swatches(p):
+    # Four chips turning on one rivet, their lower ends half discs round it, so that they all share that edge.
+    x, y, r, top = 70, 188, 32, 36
+    chip = (f"M{x - r} {y}V{top + 14}A14 14 0 0 1 {x - r + 14} {top}H{x + r - 14}A14 14 0 0 1 {x + r} {top + 14}V{y}"
+            f"A{r} {r} 0 0 1 {x - r} {y}Z")
+    return [
+        *(f'<path d="{chip}" fill="{color}" transform="rotate({deg} {x} {y})"/>'
+          for deg, color in ((90, p.deep), (60, p.shade), (30, p.main))),
+        f'<path d="{chip}" fill="{p.accent}"/>',
+        f'<circle cx="{x}" cy="{y}" r="11" fill="{p.light}"/>',
+    ]
+
+
+def ring_segment(r0, r1, start, end, gap, fill):
+    """The part of a ring round (128, 128), from radius r0 to r1, between two angles in degrees, clockwise from
+    the top, less half of `gap` at each end."""
+    def at(r, deg, side):
+        a = math.radians(deg - 90) + side * math.asin(gap / 2 / r)
+        return pt((128 + r * math.cos(a), 128 + r * math.sin(a)))
+    return (f'<path d="M{at(r1, start, 1)}A{r1} {r1} 0 0 1 {at(r1, end, -1)}L{at(r0, end, -1)}'
+            f'A{r0} {r0} 0 0 0 {at(r0, start, 1)}Z" fill="{fill}"/>')
+
+
+def mobile_ring(p):
+    colors = (p.accent, p.main, p.shade, p.deep, p.shade, p.main)
+    return [
+        *(ring_segment(69, 94, 60 * i, 60 * i + 60, 8, color) for i, color in enumerate(colors)),
+        f'<rect x="96" y="76" width="64" height="104" rx="14" fill="{p.main}"/>',
+        f'<rect x="105" y="88" width="46" height="72" rx="5" fill="{p.light}"/>',
+    ]
+
+
+def mobile_roller(p):
+    # The roller, wider than the phone, has painted its top in the accent.
+    painted = "M56 100V56A22 22 0 0 1 78 34H134A22 22 0 0 1 156 56V100Z" + rounded_rect_d(90, 46, 32, 9, 4.5)
+    rest = "M56 154H156V200A22 22 0 0 1 134 222H78A22 22 0 0 1 56 200Z" + rounded_rect_d(90, 202, 32, 9, 4.5)
+    return [
+        f'<path d="{painted}" fill="{p.accent}" fill-rule="evenodd"/>',
+        f'<path d="{rest}" fill="{p.main}" fill-rule="evenodd"/>',
+        stroke("M160 127H200V164", p.deep, 13, join="round"),
+        f'<rect x="44" y="108" width="124" height="38" rx="10" fill="{p.shade}"/>',
+        f'<rect x="187" y="156" width="26" height="66" rx="10" fill="{p.shade}"/>',
+    ]
+
+
+def mobile_companion(p):
+    # The window gives way to the phone, 10 units clear of it. Both show the same accent.
+    window = rounded_poly_d([(32, 46), (204, 46), (204, 84), (132, 84), (132, 186), (32, 186)], [16, 16, 4, 14, 4, 16])
+    return [
+        f'<path d="{window}" fill="{p.main}"/>',
+        f'<path d="M48 46H188A16 16 0 0 1 204 62V74H32V62A16 16 0 0 1 48 46Z" fill="{p.shade}"/>',
+        f'<rect x="46" y="90" width="72" height="34" rx="8" fill="{p.accent}"/>',
+        f'<rect x="46" y="138" width="72" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="46" y="160" width="48" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="142" y="94" width="82" height="124" rx="16" fill="{p.main}"/>',
+        f'<rect x="152" y="108" width="62" height="88" rx="6" fill="{p.light}"/>',
+        f'<rect x="160" y="118" width="46" height="26" rx="6" fill="{p.accent}"/>',
+        f'<rect x="160" y="154" width="46" height="10" rx="4" fill="{p.main}"/>',
+        f'<rect x="160" y="172" width="30" height="10" rx="4" fill="{p.main}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1436,6 +1637,30 @@ APPS = [
             ("D", "Page to bytes", "A page whose header stays readable while the rest breaks up into encrypted bytes, in the accent.", encryption_page),
             ("E", "Stream", "Lines of text pass an accent lock and come out as bytes.", encryption_stream),
             ("F", "Hybrid", "RSA and ML-KEM overlapping, the keyhole in what they share: it takes both keys.", encryption_hybrid),
+        ],
+    },
+    {
+        "key": "avalonia-desktop", "prefix": "AD", "name": "Enigma.Avalonia.Desktop",
+        "about": "A control library for Avalonia desktop applications: a navigation shell, a ribbon, a docking host, editors, dialogs and one theme, dark and light.",
+        "shapes": [
+            ("A", "Shell", "The navigation shell: a window's title bar, page and navigation pane, the selected item in the accent.", desktop_shell),
+            ("B", "Dark and light", "The theme's two variants on one monitor, the sun in the accent.", desktop_dark_light),
+            ("C", "Docking", "The five places a pane can drop: the centre of a group, or one of its edges, in the accent.", desktop_docking),
+            ("D", "Ribbon", "A ribbon under its selected tab, its large button in the accent.", desktop_ribbon),
+            ("E", "Dialog", "A content dialog over the window that opened it, its default button in the accent.", desktop_dialog),
+            ("F", "Controls", "A switch, a slider and a drop-down, the switch turned on in the accent.", desktop_controls),
+        ],
+    },
+    {
+        "key": "avalonia-mobile", "prefix": "AM", "name": "Enigma.Avalonia.Mobile",
+        "about": "The desktop library's palette, dark and light, for Avalonia applications on phones. Shapes A and B pair with the desktop library's.",
+        "shapes": [
+            ("A", "Screen", "An application on a phone, the selected item of its bottom bar in the accent. Pairs with AD-A.", mobile_screen),
+            ("B", "Dark and light", "The two variants on a phone, which follows the device's setting, the sun in the accent. Pairs with AD-B.", mobile_dark_light),
+            ("C", "Swatches", "The palette as a fan of colour chips, the front one in the accent.", mobile_swatches),
+            ("D", "Colour ring", "A phone inside a ring of the palette's colours, one of them the accent.", mobile_ring),
+            ("E", "Roller", "A paint roller passing over a phone, leaving it in the accent.", mobile_roller),
+            ("F", "Companion", "A phone in front of a desktop window, the same accent on both: one palette, two libraries.", mobile_companion),
         ],
     },
 ]
