@@ -194,6 +194,20 @@ def icons_small_live(p):
     ]
 
 
+def data_encryption_small_live(p):
+    # The page's top, 8 grid steps high, and two rows of bytes instead of three: 2 steps each, 1 apart. Four of
+    # them make the page 11 steps wide, so the drawing lies half a step left of centre, the price of keeping it
+    # on the grid. The fold is the only diagonal.
+    return [
+        f'<path d="M44 16H160L208 64V144H32V28A12 12 0 0 1 44 16Z" fill="{p.main}"/>',
+        f'<path d="M160 16V64H208Z" fill="{p.shade}"/>',
+        f'<rect x="64" y="64" width="64" height="16" fill="{ink(p)}"/>',
+        f'<rect x="64" y="96" width="112" height="16" fill="{ink(p)}"/>',
+        *(f'<rect x="{32 + col * 48}" y="{y}" width="32" height="32" rx="5" fill="{p.accent}"/>'
+          for y, cols in ((160, (0, 1, 2, 3)), (208, (0, 2))) for col in cols),
+    ]
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -210,6 +224,7 @@ CHOSEN = [
     ("tasks", "A", 2, "enigma-tasks", tasks_small_live),
     ("core", "C", 2, "enigma-core", core_small_live),
     ("icons", "A", 2, "enigma-icons", icons_small_live),
+    ("data-encryption", "D", 2, "enigma-data-encryption", data_encryption_small_live),
 ]
 
 

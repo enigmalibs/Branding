@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DE-D4: Enigma.DataEncryption, Page to bytes, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M74 36H158L194 72V126H62V48A12 12 0 0 1 74 36Z" fill="#B8A6F2"/>
+  <path d="M158 36V72H194Z" fill="#957FE0"/>
+  <rect x="80" y="64" width="58" height="14" rx="5" fill="#7F6AC6"/>
+  <rect x="80" y="92" width="96" height="14" rx="5" fill="#7F6AC6"/>
+  <rect x="62" y="134" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="97" y="134" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="132" y="134" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="167" y="134" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="62" y="165" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="97" y="165" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="167" y="165" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="62" y="196" width="27" height="24" rx="7" fill="#FFB894"/>
+  <rect x="132" y="196" width="27" height="24" rx="7" fill="#FFB894"/>
+</svg>

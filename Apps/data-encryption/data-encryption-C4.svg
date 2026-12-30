@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DE-C4: Enigma.DataEncryption, Strongbox, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M36 118V94A44 44 0 0 1 80 50H176A44 44 0 0 1 220 94V118H166V106A14 14 0 0 0 152 92H104A14 14 0 0 0 90 106V118Z" fill="#957FE0"/>
+  <path d="M36 128H90V158A14 14 0 0 0 104 172H152A14 14 0 0 0 166 158V128H220V188A18 18 0 0 1 202 206H54A18 18 0 0 1 36 188Z" fill="#B8A6F2"/>
+  <path d="M112 102H144A12 12 0 0 1 156 114V150A12 12 0 0 1 144 162H112A12 12 0 0 1 100 150V114A12 12 0 0 1 112 102ZM123.25 134.23A9.5 9.5 0 1 1 132.75 134.23L136.5 150H119.5Z" fill="#FFB894" fill-rule="evenodd"/>
+</svg>
