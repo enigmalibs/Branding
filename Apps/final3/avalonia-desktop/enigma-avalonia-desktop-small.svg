@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Avalonia.Desktop application icon without the tile, filling the frame (final3), simplified for the 16 to 32 px frames: enigma-avalonia-desktop.svg with heavier marks and fewer details.
+  Drawn on the live area, 16 to 240, with its straight edges on the 16-unit grid.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+  <path d="M32 32H224A16 16 0 0 1 240 48V64H16V48A16 16 0 0 1 32 32Z" fill="#4F7FDB"/>
+  <path d="M16 80H96V224H32A16 16 0 0 1 16 208Z" fill="#6A9BF4"/>
+  <rect x="32" y="96" width="48" height="32" rx="6" fill="#63C77D"/>
+  <rect x="32" y="144" width="48" height="16" fill="#304A7F"/>
+  <rect x="32" y="176" width="48" height="16" fill="#304A7F"/>
+  <path d="M112 80H240V208A16 16 0 0 1 224 224H112Z" fill="#6A9BF4"/>
+  <rect x="128" y="96" width="96" height="48" rx="6" fill="#D9E5FC"/>
+  <rect x="128" y="160" width="96" height="16" fill="#304A7F"/>
+  <rect x="128" y="192" width="64" height="16" fill="#304A7F"/>
+</svg>
