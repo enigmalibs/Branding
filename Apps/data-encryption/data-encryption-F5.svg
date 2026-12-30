@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DE-F5: Enigma.DataEncryption, Hybrid, Mint & Pink -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M32 128A64 64 0 1 0 160 128A64 64 0 1 0 32 128ZM121.5 129.26A13 13 0 1 1 134.5 129.26L140 152H116Z" fill="#93DDBA" fill-rule="evenodd"/>
+  <path d="M96 128A64 64 0 1 0 224 128A64 64 0 1 0 96 128ZM121.5 129.26A13 13 0 1 1 134.5 129.26L140 152H116Z" fill="#68C29A" fill-rule="evenodd"/>
+  <path d="M128 72.57A64 64 0 0 1 128 183.43A64 64 0 0 1 128 72.57ZM121.5 129.26A13 13 0 1 1 134.5 129.26L140 152H116Z" fill="#F4A2C0" fill-rule="evenodd"/>
+</svg>

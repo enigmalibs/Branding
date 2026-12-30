@@ -1196,6 +1196,82 @@ def icons_cutout(p):
     ]
 
 
+# --- Enigma.DataEncryption ------------------------------------------------------------------------
+# A library that turns data into a container: a header anyone can read, then the encrypted payload. Drawn
+# without the tile's colour, like Enigma.WorkTracker, so export.py takes any of them as is.
+
+def encryption_byte_lock(p):
+    # The container as a padlock's body: the header, then two rows of payload bytes.
+    return [
+        stroke("M84 112V88A44 44 0 0 1 172 88V112", p.shade, 24),
+        f'<rect x="48" y="108" width="160" height="32" rx="10" fill="{p.accent}"/>',
+        *(f'<rect x="{48 + col * 42}" y="{y}" width="34" height="32" rx="10" fill="{p.main}"/>'
+          for y in (148, 188) for col in range(4)),
+    ]
+
+
+def encryption_envelope(p):
+    # The flap follows the envelope's rounded corners; both give way to the seal, and the keyhole is cut out.
+    x, y, w, h, r = 36, 60, 184, 136, 20
+    seal, gap, q, k = (128, 138), 46, math.pi / 4, r * (1 - math.sqrt(0.5))
+    left, right, tip = (x + k, y + k), (x + w - k, y + k), (128, 150)
+    flap = [
+        ("L", (x + r, y), (x + w - r, y)), ("A", (x + w - r, y + r), r, -2 * q, -q),
+        ("L", right, tip), ("L", tip, left), ("A", (x + r, y + r), r, -3 * q, -2 * q),
+    ]
+    return [
+        f'<path d="{rounded_rect_d(x, y, w, h, r)}{circle_d(*seal, gap)}" fill="{p.main}" fill-rule="evenodd"/>',
+        f'<path d="{subtract_circle(flap, seal, gap)}" fill="{p.shade}"/>',
+        f'<path d="{circle_d(*seal, 36)}{keyhole_d(128, 131, 11, 10, 160)}" fill="{p.accent}" fill-rule="evenodd"/>',
+    ]
+
+
+def encryption_strongbox(p):
+    # The lid and the box are notched round the lock plate, which holds them together.
+    lid = "M36 118V94A44 44 0 0 1 80 50H176A44 44 0 0 1 220 94V118H166V106A14 14 0 0 0 152 92H104A14 14 0 0 0 90 106V118Z"
+    box = "M36 128H90V158A14 14 0 0 0 104 172H152A14 14 0 0 0 166 158V128H220V188A18 18 0 0 1 202 206H54A18 18 0 0 1 36 188Z"
+    plate = rounded_rect_d(100, 102, 56, 60, 12) + keyhole_d(128, 126, 9.5, 8.5, 150)
+    return [
+        f'<path d="{lid}" fill="{p.shade}"/>',
+        f'<path d="{box}" fill="{p.main}"/>',
+        f'<path d="{plate}" fill="{p.accent}" fill-rule="evenodd"/>',
+    ]
+
+
+def encryption_page(p):
+    # The page's top, the header, stays readable; the rest of it breaks up into bytes.
+    return [
+        f'<path d="M74 36H158L194 72V126H62V48A12 12 0 0 1 74 36Z" fill="{p.main}"/>',
+        f'<path d="M158 36V72H194Z" fill="{p.shade}"/>',
+        f'<rect x="80" y="64" width="58" height="14" rx="5" fill="{p.deep}"/>',
+        f'<rect x="80" y="92" width="96" height="14" rx="5" fill="{p.deep}"/>',
+        *(f'<rect x="{62 + col * 35}" y="{134 + row * 31}" width="27" height="24" rx="7" fill="{p.accent}"/>'
+          for row, cols in enumerate(((0, 1, 2, 3), (0, 1, 3), (0, 2))) for col in cols),
+    ]
+
+
+def encryption_stream(p):
+    # Three lines of text go in on the left and come out as bytes on the right.
+    gate = rounded_rect_d(102, 44, 52, 168, 22) + keyhole_d(128, 117, 14, 13, 155)
+    rows = (68, 116, 164)
+    return [
+        *(f'<rect x="34" y="{y}" width="58" height="24" rx="8" fill="{p.main}"/>' for y in rows),
+        *(f'<rect x="{x}" y="{y}" width="24" height="24" rx="7" fill="{p.shade}"/>' for y in rows for x in (164, 198)),
+        f'<path d="{gate}" fill="{p.accent}" fill-rule="evenodd"/>',
+    ]
+
+
+def encryption_hybrid(p):
+    # Two discs, RSA and ML-KEM; the keyhole is cut out of what they share.
+    r, half = 64, 32
+    top, bottom = (128, 128 - math.sqrt(r * r - half * half)), (128, 128 + math.sqrt(r * r - half * half))
+    lens = f"M{pt(top)}A{r} {r} 0 0 1 {pt(bottom)}A{r} {r} 0 0 1 {pt(top)}Z"
+    hole = keyhole_d(128, 118, 13, 12, 152)
+    return [f'<path d="{shape}{hole}" fill="{color}" fill-rule="evenodd"/>'
+            for shape, color in ((circle_d(128 - half, 128, r), p.main), (circle_d(128 + half, 128, r), p.shade),
+                                 (lens, p.accent))]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1348,6 +1424,18 @@ APPS = [
             ("D", "Weights", "One glyph in two weights: line-drawn, and solid in the accent.", icons_weights),
             ("E", "Icon pack", "Three tiles stacked, one per library, a glyph on the front one.", icons_pack),
             ("F", "Cut-out", "A glyph in the accent lifted out of its tile: the artwork is interchangeable.", icons_cutout),
+        ],
+    },
+    {
+        "key": "data-encryption", "prefix": "DE", "name": "Enigma.DataEncryption",
+        "about": "A .NET library that encrypts data and streams into a self-describing container, under a password, an RSA key, an ML-KEM key, or both keys together.",
+        "shapes": [
+            ("A", "Byte lock", "A padlock whose body is the container: the readable header in the accent, then the encrypted bytes.", encryption_byte_lock),
+            ("B", "Sealed envelope", "The digital envelope: the data key travels with the data, under an accent seal only the right key opens.", encryption_envelope),
+            ("C", "Strongbox", "The container as a chest, its lock plate in the accent.", encryption_strongbox),
+            ("D", "Page to bytes", "A page whose header stays readable while the rest breaks up into encrypted bytes, in the accent.", encryption_page),
+            ("E", "Stream", "Lines of text pass an accent lock and come out as bytes.", encryption_stream),
+            ("F", "Hybrid", "RSA and ML-KEM overlapping, the keyhole in what they share: it takes both keys.", encryption_hybrid),
         ],
     },
 ]

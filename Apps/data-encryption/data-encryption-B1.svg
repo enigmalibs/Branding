@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DE-B1: Enigma.DataEncryption, Sealed envelope, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M56 60H200A20 20 0 0 1 220 80V176A20 20 0 0 1 200 196H56A20 20 0 0 1 36 176V80A20 20 0 0 1 56 60ZM82 138A46 46 0 1 0 174 138A46 46 0 1 0 82 138Z" fill="#3574F0" fill-rule="evenodd"/>
+  <path d="M89.67 112.56L41.86 65.86A20 20 0 0 1 56 60L200 60A20 20 0 0 1 214.14 65.86L166.33 112.56A46 46 0 0 0 89.67 112.56Z" fill="#2558C4"/>
+  <path d="M92 138A36 36 0 1 0 164 138A36 36 0 1 0 92 138ZM122.5 140.53A11 11 0 1 1 133.5 140.53L138 160H118Z" fill="#3FB950" fill-rule="evenodd"/>
+</svg>
