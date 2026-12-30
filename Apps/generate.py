@@ -1336,6 +1336,49 @@ def desktop_docking(p):
     ]
 
 
+def desktop_ribbon(p):
+    # The selected tab opens into the panel: a large button with its label, then four small ones.
+    panel = ("M34 72A14 14 0 0 1 48 58H86A14 14 0 0 1 100 72V94H208A16 16 0 0 1 224 110V184A16 16 0 0 1 208 200H50"
+             "A16 16 0 0 1 34 184Z")
+    return [
+        *(f'<rect x="{x}" y="62" width="50" height="22" rx="8" fill="{p.shade}"/>' for x in (112, 172)),
+        f'<path d="{panel}" fill="{p.main}"/>',
+        f'<rect x="50" y="74" width="34" height="12" rx="5" fill="{p.deep}"/>',
+        f'<rect x="50" y="110" width="56" height="52" rx="12" fill="{p.accent}"/>',
+        f'<rect x="58" y="172" width="40" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="118" y="110" width="8" height="74" rx="4" fill="{p.shade}"/>',
+        *(f'<rect x="{x}" y="{y}" width="30" height="32" rx="8" fill="{p.light}"/>' for x in (138, 178) for y in (110, 152)),
+    ]
+
+
+def desktop_dialog(p):
+    # The window behind shows above and below the dialog only, which is wider.
+    bar = "M68 40H188A16 16 0 0 1 204 56V84H52V56A16 16 0 0 1 68 40Z" + "".join(circle_d(x, 60, 6) for x in (72, 92, 112))
+    return [
+        f'<path d="{bar}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<path d="M52 198H204V200A16 16 0 0 1 188 216H68A16 16 0 0 1 52 200Z" fill="{p.shade}"/>',
+        f'<rect x="34" y="94" width="188" height="94" rx="16" fill="{p.main}"/>',
+        f'<rect x="50" y="110" width="76" height="14" rx="5" fill="{p.light}"/>',
+        f'<rect x="50" y="132" width="140" height="10" rx="4" fill="{p.deep}"/>',
+        f'<rect x="90" y="152" width="52" height="24" rx="8" fill="{p.deep}"/>',
+        f'<rect x="152" y="152" width="56" height="24" rx="8" fill="{p.accent}"/>',
+    ]
+
+
+def desktop_controls(p):
+    # A switch, its knob cut out, with its label; a slider; a drop-down.
+    return [
+        f'<path d="{rounded_rect_d(36, 38, 100, 52, 26)}{circle_d(110, 64, 17)}" fill="{p.accent}" fill-rule="evenodd"/>',
+        f'<rect x="152" y="55" width="68" height="18" rx="7" fill="{p.shade}"/>',
+        f'<rect x="36" y="119" width="184" height="18" rx="9" fill="{p.shade}"/>',
+        f'<rect x="36" y="119" width="80" height="18" rx="9" fill="{p.main}"/>',
+        f'<circle cx="112" cy="128" r="24" fill="{p.main}"/>',
+        f'<rect x="36" y="166" width="184" height="52" rx="14" fill="{p.main}"/>',
+        f'<rect x="54" y="184" width="76" height="16" rx="6" fill="{p.deep}"/>',
+        stroke("M176 186L188 199L200 186", p.light, 11, "round", "round"),
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1509,6 +1552,9 @@ APPS = [
             ("A", "Shell", "The navigation shell: a window's title bar, page and navigation pane, the selected item in the accent.", desktop_shell),
             ("B", "Dark and light", "The theme's two variants on one monitor, the sun in the accent.", desktop_dark_light),
             ("C", "Docking", "The five places a pane can drop: the centre of a group, or one of its edges, in the accent.", desktop_docking),
+            ("D", "Ribbon", "A ribbon under its selected tab, its large button in the accent.", desktop_ribbon),
+            ("E", "Dialog", "A content dialog over the window that opened it, its default button in the accent.", desktop_dialog),
+            ("F", "Controls", "A switch, a slider and a drop-down, the switch turned on in the accent.", desktop_controls),
         ],
     },
 ]

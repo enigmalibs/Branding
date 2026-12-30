@@ -94,7 +94,7 @@ Acceptance: the common criteria; the lead counts 468 variants for 16 application
 
 ### PHASE02 — Desktop: ribbon, dialog, controls
 
-**Status:** TODO
+**Status:** DONE
 
 Steps: shapes D–F, regenerate, review, verify, done doc.
 

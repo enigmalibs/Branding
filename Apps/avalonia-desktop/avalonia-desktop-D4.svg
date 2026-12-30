@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AD-D4: Enigma.Avalonia.Desktop, Ribbon, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <rect x="112" y="62" width="50" height="22" rx="8" fill="#957FE0"/>
+  <rect x="172" y="62" width="50" height="22" rx="8" fill="#957FE0"/>
+  <path d="M34 72A14 14 0 0 1 48 58H86A14 14 0 0 1 100 72V94H208A16 16 0 0 1 224 110V184A16 16 0 0 1 208 200H50A16 16 0 0 1 34 184Z" fill="#B8A6F2"/>
+  <rect x="50" y="74" width="34" height="12" rx="5" fill="#7F6AC6"/>
+  <rect x="50" y="110" width="56" height="52" rx="12" fill="#FFB894"/>
+  <rect x="58" y="172" width="40" height="12" rx="4" fill="#7F6AC6"/>
+  <rect x="118" y="110" width="8" height="74" rx="4" fill="#957FE0"/>
+  <rect x="138" y="110" width="30" height="32" rx="8" fill="#EAE4FD"/>
+  <rect x="138" y="152" width="30" height="32" rx="8" fill="#EAE4FD"/>
+  <rect x="178" y="110" width="30" height="32" rx="8" fill="#EAE4FD"/>
+  <rect x="178" y="152" width="30" height="32" rx="8" fill="#EAE4FD"/>
+</svg>
