@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Enigma.Icons application icon without the tile, filling the frame (final3): IC-A2 in Branding/Apps/preview.html, Icon set in the Soft palette.
+  The tile-free drawing scaled by 1.1963 and centred, its longest side spanning 16 to 240 of the 256-unit view box.
+  The master for the 40 px frames and up; the 16 to 32 px frames come from enigma-icons-small.svg, simplified for their size.
+  Regenerate the SVGs, the PNG frames and the .ico with: python3 Branding/Apps/export.py final3
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <g transform="translate(-24.6729 -26.4673) scale(1.1963)">
+    <path d="M72.62 38.89A8 8 0 0 1 83.38 38.89L119.38 71.62A8 8 0 0 1 122 77.54L122 108A10 10 0 0 1 112 118L44 118A10 10 0 0 1 34 108L34 77.54A8 8 0 0 1 36.62 71.62ZM66 118V98A12 12 0 0 1 90 98V118Z" fill="#6A9BF4" fill-rule="evenodd"/>
+    <path d="M182.24 111.76A6 6 0 0 1 173.76 111.76L142 80A25.46 25.46 0 0 1 178 44A25.46 25.46 0 0 1 214 80Z" fill="#63C77D"/>
+    <path d="M72.69 144.06A6 6 0 0 1 83.31 144.06L91.98 160.5A3 3 0 0 0 94.12 162.06L112.45 165.23A6 6 0 0 1 115.72 175.32L102.77 188.66A3 3 0 0 0 101.95 191.17L104.59 209.58A6 6 0 0 1 96.01 215.81L79.32 207.61A3 3 0 0 0 76.68 207.61L59.99 215.81A6 6 0 0 1 51.41 209.58L54.05 191.17A3 3 0 0 0 53.23 188.66L40.28 175.32A6 6 0 0 1 43.55 165.23L61.88 162.06A3 3 0 0 0 64.02 160.5Z" fill="#4F7FDB"/>
+    <path d="M172 138A42 42 0 1 0 220 186A34 34 0 0 1 172 138Z" fill="#6A9BF4"/>
+  </g>
+</svg>

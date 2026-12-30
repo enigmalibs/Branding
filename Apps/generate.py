@@ -1098,6 +1098,104 @@ def core_one_time_code(p):
     ]
 
 
+# --- Enigma.Icons ---------------------------------------------------------------------------------
+# Three libraries under one icon: the icon model and SVG parser, the artwork, the renderer. Drawn without
+# the tile's colour, like Enigma.WorkTracker, so export.py takes any of them as is.
+
+def rounded_poly_d(points, r):
+    """A polygon as path data, its corners rounded by r, or by r[i] at points[i]."""
+    out = []
+    for i, c in enumerate(points):
+        a, b = points[i - 1], points[(i + 1) % len(points)]
+        radius = r[i] if isinstance(r, list) else r
+        la, lb = math.dist(a, c), math.dist(b, c)
+        u, v = ((a[0] - c[0]) / la, (a[1] - c[1]) / la), ((b[0] - c[0]) / lb, (b[1] - c[1]) / lb)
+        t = radius / math.tan(math.acos(u[0] * v[0] + u[1] * v[1]) / 2)
+        # On screen, where y points down, u x v is negative at a corner that turns clockwise.
+        sweep = int(u[0] * v[1] - u[1] * v[0] < 0)
+        out.append(f"{pt((c[0] + u[0] * t, c[1] + u[1] * t))}"
+                   f"A{n(radius)} {n(radius)} 0 0 {sweep} {pt((c[0] + v[0] * t, c[1] + v[1] * t))}")
+    return "M" + "L".join(out) + "Z"
+
+
+def star_d(cx, cy, r, tip=6, turn=0):
+    """A five-pointed star as path data, its points r away from (cx, cy) before `tip` rounds them, turned
+    clockwise by `turn` degrees."""
+    points = []
+    for i in range(10):
+        a, d = math.radians(turn - 90 + 36 * i), r if i % 2 == 0 else r * 0.52
+        points.append((cx + d * math.cos(a), cy + d * math.sin(a)))
+    return rounded_poly_d(points, [tip, tip / 2] * 5)
+
+
+def heart_d(cx, cy, h, tip=0):
+    """A heart as path data: a square standing on its corner, h from its centre (cx, cy) to each corner, with
+    a half disc on each upper side. `tip` rounds its lower corner."""
+    r, k = h * math.sqrt(0.5), tip * math.sqrt(0.5)
+    end = f"A{n(tip)} {n(tip)} 0 0 1 {pt((cx - k, cy + h - k))}" if tip else ""
+    return (f"M{pt((cx + k, cy + h - k))}{end}L{pt((cx - h, cy))}A{n(r)} {n(r)} 0 0 1 {pt((cx, cy - h))}"
+            f"A{n(r)} {n(r)} 0 0 1 {pt((cx + h, cy))}Z")
+
+
+def icons_set(p):
+    # Four glyphs with four different outlines, so they still tell apart at 16 px.
+    house = rounded_poly_d([(78, 34), (122, 74), (122, 118), (34, 118), (34, 74)], [8, 8, 10, 10, 8])
+    return [
+        f'<path d="{house}M66 118V98A12 12 0 0 1 90 98V118Z" fill="{p.main}" fill-rule="evenodd"/>',
+        f'<path d="{heart_d(178, 80, 36, 6)}" fill="{p.accent}"/>',
+        f'<path d="{star_d(78, 182, 48)}" fill="{p.shade}"/>',
+        f'<path d="M172 138A42 42 0 1 0 220 186A34 34 0 0 1 172 138Z" fill="{p.main}"/>',
+    ]
+
+
+def icons_path(p):
+    # The heart's own anchors, and one more selected on its right lobe, its handles along the tangent there.
+    cx, cy, h, size, reach = 117, 142, 63, 30, 30
+    sx, sy = cx + h, cy - h
+    ends = [(sx + k * reach, sy + k * reach) for k in (-1, 1)]
+    return [
+        stroke(heart_d(cx, cy, h), p.main, 18),
+        *(f'<rect x="{n(x - size / 2)}" y="{n(y - size / 2)}" width="{size}" height="{size}" rx="7" fill="{p.shade}"/>'
+          for x, y in ((cx, cy - h), (cx + h, cy), (cx, cy + h), (cx - h, cy))),
+        stroke(f"M{pt(ends[0])}L{pt(ends[1])}", p.accent, 10),
+        *(f'<circle cx="{n(x)}" cy="{n(y)}" r="12" fill="{p.accent}"/>' for x, y in ends),
+        f'<rect x="{sx - 17}" y="{sy - 17}" width="34" height="34" rx="8" fill="{p.accent}"/>',
+    ]
+
+
+def icons_markup(p):
+    return [
+        stroke("M80 72L44 128L80 184", p.main, 24, "round", "round"),
+        stroke("M176 72L212 128L176 184", p.main, 24, "round", "round"),
+        f'<path d="{star_d(128, 132, 54)}" fill="{p.accent}"/>',
+    ]
+
+
+def icons_weights(p):
+    return [
+        stroke(star_d(104, 108, 68, 8), p.main, 18, "round", "round"),
+        f'<path d="{star_d(158, 160, 70, 9)}" fill="{p.accent}"/>',
+    ]
+
+
+def icons_pack(p):
+    # Three tiles, one per library, stepping back to the top right.
+    return [
+        *(f'<rect x="{x}" y="{y}" width="124" height="124" rx="28" fill="{color}"/>'
+          for x, y, color in ((96, 36, p.shade), (66, 66, p.accent), (36, 96, p.main))),
+        f'<path d="{star_d(98, 161, 48)}" fill="{p.light}"/>',
+    ]
+
+
+def icons_cutout(p):
+    # The star is cut out of the tile and lifted over its corner, which gives way to it.
+    tile = subtract_circle(rounded_rect_outline(36, 66, 154, 154, 34), (174, 84), 57)
+    return [
+        f'<path d="{tile}{star_d(98, 158, 48)}" fill="{p.main}" fill-rule="evenodd"/>',
+        f'<path d="{star_d(174, 84, 48, turn=16)}" fill="{p.accent}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1238,6 +1336,18 @@ APPS = [
             ("D", "Fingerprint", "Hashing: a digest is data's fingerprint, one ridge in the accent.", core_fingerprint),
             ("E", "Lattice", "Post-quantum keys: a lattice, and the short vector that is hard to find in the accent.", core_lattice),
             ("F", "One-time code", "Six masked digits in a countdown ring, the time left in the accent.", core_one_time_code),
+        ],
+    },
+    {
+        "key": "icons", "prefix": "IC", "name": "Enigma.Icons",
+        "about": "Icons for .NET in three libraries that share this icon: the icon model and SVG parser, the Phosphor artwork, and the Avalonia renderer.",
+        "shapes": [
+            ("A", "Icon set", "Four glyphs, a house, a heart, a star and a moon, the heart in the accent.", icons_set),
+            ("B", "Vector path", "A glyph as the path it is made of: its anchors, one selected in the accent with its handles.", icons_path),
+            ("C", "Markup", "A glyph between angle brackets: SVG and XAML in, an icon out.", icons_markup),
+            ("D", "Weights", "One glyph in two weights: line-drawn, and solid in the accent.", icons_weights),
+            ("E", "Icon pack", "Three tiles stacked, one per library, a glyph on the front one.", icons_pack),
+            ("F", "Cut-out", "A glyph in the accent lifted out of its tile: the artwork is interchangeable.", icons_cutout),
         ],
     },
 ]
