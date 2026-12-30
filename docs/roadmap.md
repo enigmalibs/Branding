@@ -16,5 +16,5 @@
 | FEATURE-060F | Avalonia libraries icon variants       | IN PROGRESS | docs/plan/FEATURE-060F.md |
 | - PHASE01    | Desktop: shell, dark/light, docking    | DONE        | (in FEATURE-060F.md)      |
 | - PHASE02    | Desktop: ribbon, dialog, controls      | DONE        | (in FEATURE-060F.md)      |
-| - PHASE03    | Mobile: screen, dark/light, swatches   | TODO        | (in FEATURE-060F.md)      |
+| - PHASE03    | Mobile: screen, dark/light, swatches   | DONE        | (in FEATURE-060F.md)      |
 | - PHASE04    | Mobile: colour ring, roller, companion | TODO        | (in FEATURE-060F.md)      |

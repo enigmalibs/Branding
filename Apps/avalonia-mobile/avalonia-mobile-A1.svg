@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AM-A1: Enigma.Avalonia.Mobile, Screen, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M74 78V58A24 24 0 0 1 98 34H158A24 24 0 0 1 182 58V78ZM113 50H143A5 5 0 0 1 148 55V55A5 5 0 0 1 143 60H113A5 5 0 0 1 108 55V55A5 5 0 0 1 113 50Z" fill="#2558C4" fill-rule="evenodd"/>
+  <rect x="74" y="86" width="108" height="84" fill="#3574F0"/>
+  <rect x="86" y="96" width="84" height="32" rx="8" fill="#CFDDFB"/>
+  <rect x="86" y="138" width="84" height="10" rx="4" fill="#2D56A8"/>
+  <rect x="86" y="154" width="52" height="8" rx="4" fill="#2D56A8"/>
+  <path d="M74 178H182V198A24 24 0 0 1 158 222H98A24 24 0 0 1 74 198Z" fill="#3574F0"/>
+  <rect x="86" y="188" width="32" height="22" rx="7" fill="#3FB950"/>
+  <rect x="125" y="191" width="18" height="16" rx="5" fill="#2D56A8"/>
+  <rect x="150" y="191" width="18" height="16" rx="5" fill="#2D56A8"/>
+</svg>

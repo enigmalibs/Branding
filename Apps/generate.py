@@ -1289,12 +1289,17 @@ def crescent_d(cx, cy, r):
 def dark_light_screen(x, y, w, h, r, sun, moon, size, p):
     """A screen showing the theme's two variants: light with an accent sun above its rising diagonal, dark
     with a moon below. `sun` and `moon` are their centres, `size` the sun's radius."""
+    # Each half has its own outer edge, so neither shows round the other; the dark one reaches under the light
+    # one along the diagonal, so that the seam between them does not show the body.
     k = r * (1 - math.sqrt(0.5))
-    dark = (f"M{pt((x + w - k, y + k))}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}A{r} {r} 0 0 1 {x + w - r} {y + h}"
-            f"H{x + r}A{r} {r} 0 0 1 {pt((x + k, y + h - k))}Z")
+    right, left, under = pt((x + w - k, y + k)), pt((x + k, y + h - k)), pt((x + w / 2 - 3, y + h / 2 - 3))
+    dark = (f"M{right}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}A{r} {r} 0 0 1 {x + w - r} {y + h}"
+            f"H{x + r}A{r} {r} 0 0 1 {left}L{under}Z")
+    light = (f"M{left}A{r} {r} 0 0 1 {x} {y + h - r}V{y + r}A{r} {r} 0 0 1 {x + r} {y}"
+             f"H{x + w - r}A{r} {r} 0 0 1 {right}Z")
     return [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{p.light}"/>',
         f'<path d="{dark}" fill="{p.deep}"/>',
+        f'<path d="{light}" fill="{p.light}"/>',
         f'<circle cx="{sun[0]}" cy="{sun[1]}" r="{size}" fill="{p.accent}"/>',
         f'<path d="{crescent_d(*moon, size + 2)}" fill="{p.light}"/>',
     ]
@@ -1376,6 +1381,46 @@ def desktop_controls(p):
         f'<rect x="36" y="166" width="184" height="52" rx="14" fill="{p.main}"/>',
         f'<rect x="54" y="184" width="76" height="16" rx="6" fill="{p.deep}"/>',
         stroke("M176 186L188 199L200 186", p.light, 11, "round", "round"),
+    ]
+
+
+# --- Enigma.Avalonia.Mobile -----------------------------------------------------------------------
+# The desktop library's palette for phones, and no controls. Drawn like the desktop library's shapes, two of
+# which have their pair here.
+
+def mobile_screen(p):
+    # desktop_shell on a phone: the same panels, the navigation pane become the bar at the bottom.
+    top = "M74 78V58A24 24 0 0 1 98 34H158A24 24 0 0 1 182 58V78Z" + rounded_rect_d(108, 50, 40, 10, 5)
+    return [
+        f'<path d="{top}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<rect x="74" y="86" width="108" height="84" fill="{p.main}"/>',
+        f'<rect x="86" y="96" width="84" height="32" rx="8" fill="{p.light}"/>',
+        f'<rect x="86" y="138" width="84" height="10" rx="4" fill="{p.deep}"/>',
+        f'<rect x="86" y="154" width="52" height="8" rx="4" fill="{p.deep}"/>',
+        f'<path d="M74 178H182V198A24 24 0 0 1 158 222H98A24 24 0 0 1 74 198Z" fill="{p.main}"/>',
+        f'<rect x="86" y="188" width="32" height="22" rx="7" fill="{p.accent}"/>',
+        *(f'<rect x="{x}" y="191" width="18" height="16" rx="5" fill="{p.deep}"/>' for x in (125, 150)),
+    ]
+
+
+def mobile_dark_light(p):
+    body = rounded_rect_d(74, 34, 108, 188, 24) + rounded_rect_d(112, 205, 32, 8, 4)
+    return [
+        f'<path d="{body}" fill="{p.main}" fill-rule="evenodd"/>',
+        *dark_light_screen(86, 48, 84, 148, 10, (112, 84), (144, 160), 18, p),
+    ]
+
+
+def mobile_swatches(p):
+    # Four chips turning on one rivet, their lower ends half discs round it, so that they all share that edge.
+    x, y, r, top = 70, 188, 32, 36
+    chip = (f"M{x - r} {y}V{top + 14}A14 14 0 0 1 {x - r + 14} {top}H{x + r - 14}A14 14 0 0 1 {x + r} {top + 14}V{y}"
+            f"A{r} {r} 0 0 1 {x - r} {y}Z")
+    return [
+        *(f'<path d="{chip}" fill="{color}" transform="rotate({deg} {x} {y})"/>'
+          for deg, color in ((90, p.deep), (60, p.shade), (30, p.main))),
+        f'<path d="{chip}" fill="{p.accent}"/>',
+        f'<circle cx="{x}" cy="{y}" r="11" fill="{p.light}"/>',
     ]
 
 
@@ -1555,6 +1600,15 @@ APPS = [
             ("D", "Ribbon", "A ribbon under its selected tab, its large button in the accent.", desktop_ribbon),
             ("E", "Dialog", "A content dialog over the window that opened it, its default button in the accent.", desktop_dialog),
             ("F", "Controls", "A switch, a slider and a drop-down, the switch turned on in the accent.", desktop_controls),
+        ],
+    },
+    {
+        "key": "avalonia-mobile", "prefix": "AM", "name": "Enigma.Avalonia.Mobile",
+        "about": "The desktop library's palette, dark and light, for Avalonia applications on phones. Shapes A and B pair with the desktop library's.",
+        "shapes": [
+            ("A", "Screen", "An application on a phone, the selected item of its bottom bar in the accent. Pairs with AD-A.", mobile_screen),
+            ("B", "Dark and light", "The two variants on a phone, which follows the device's setting, the sun in the accent. Pairs with AD-B.", mobile_dark_light),
+            ("C", "Swatches", "The palette as a fan of colour chips, the front one in the accent.", mobile_swatches),
         ],
     },
 ]

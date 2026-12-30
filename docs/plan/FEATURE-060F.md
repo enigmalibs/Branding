@@ -102,7 +102,7 @@ Acceptance: the common criteria; 486 variants for 16 applications; the six deskt
 
 ### PHASE03 — Mobile: screen, dark/light, swatches
 
-**Status:** TODO
+**Status:** DONE
 
 Steps: an `# --- Enigma.Avalonia.Mobile` section with shapes A–C and the `avalonia-mobile` entry; regenerate,
 review next to AD-A and AD-B, verify, done doc.
