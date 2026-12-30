@@ -1424,6 +1424,55 @@ def mobile_swatches(p):
     ]
 
 
+def ring_segment(r0, r1, start, end, gap, fill):
+    """The part of a ring round (128, 128), from radius r0 to r1, between two angles in degrees, clockwise from
+    the top, less half of `gap` at each end."""
+    def at(r, deg, side):
+        a = math.radians(deg - 90) + side * math.asin(gap / 2 / r)
+        return pt((128 + r * math.cos(a), 128 + r * math.sin(a)))
+    return (f'<path d="M{at(r1, start, 1)}A{r1} {r1} 0 0 1 {at(r1, end, -1)}L{at(r0, end, -1)}'
+            f'A{r0} {r0} 0 0 0 {at(r0, start, 1)}Z" fill="{fill}"/>')
+
+
+def mobile_ring(p):
+    colors = (p.accent, p.main, p.shade, p.deep, p.shade, p.main)
+    return [
+        *(ring_segment(69, 94, 60 * i, 60 * i + 60, 8, color) for i, color in enumerate(colors)),
+        f'<rect x="96" y="76" width="64" height="104" rx="14" fill="{p.main}"/>',
+        f'<rect x="105" y="88" width="46" height="72" rx="5" fill="{p.light}"/>',
+    ]
+
+
+def mobile_roller(p):
+    # The roller, wider than the phone, has painted its top in the accent.
+    painted = "M56 100V56A22 22 0 0 1 78 34H134A22 22 0 0 1 156 56V100Z" + rounded_rect_d(90, 46, 32, 9, 4.5)
+    rest = "M56 154H156V200A22 22 0 0 1 134 222H78A22 22 0 0 1 56 200Z" + rounded_rect_d(90, 202, 32, 9, 4.5)
+    return [
+        f'<path d="{painted}" fill="{p.accent}" fill-rule="evenodd"/>',
+        f'<path d="{rest}" fill="{p.main}" fill-rule="evenodd"/>',
+        stroke("M160 127H200V164", p.deep, 13, join="round"),
+        f'<rect x="44" y="108" width="124" height="38" rx="10" fill="{p.shade}"/>',
+        f'<rect x="187" y="156" width="26" height="66" rx="10" fill="{p.shade}"/>',
+    ]
+
+
+def mobile_companion(p):
+    # The window gives way to the phone, 10 units clear of it. Both show the same accent.
+    window = rounded_poly_d([(32, 46), (204, 46), (204, 84), (132, 84), (132, 186), (32, 186)], [16, 16, 4, 14, 4, 16])
+    return [
+        f'<path d="{window}" fill="{p.main}"/>',
+        f'<path d="M48 46H188A16 16 0 0 1 204 62V74H32V62A16 16 0 0 1 48 46Z" fill="{p.shade}"/>',
+        f'<rect x="46" y="90" width="72" height="34" rx="8" fill="{p.accent}"/>',
+        f'<rect x="46" y="138" width="72" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="46" y="160" width="48" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="142" y="94" width="82" height="124" rx="16" fill="{p.main}"/>',
+        f'<rect x="152" y="108" width="62" height="88" rx="6" fill="{p.light}"/>',
+        f'<rect x="160" y="118" width="46" height="26" rx="6" fill="{p.accent}"/>',
+        f'<rect x="160" y="154" width="46" height="10" rx="4" fill="{p.main}"/>',
+        f'<rect x="160" y="172" width="30" height="10" rx="4" fill="{p.main}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1609,6 +1658,9 @@ APPS = [
             ("A", "Screen", "An application on a phone, the selected item of its bottom bar in the accent. Pairs with AD-A.", mobile_screen),
             ("B", "Dark and light", "The two variants on a phone, which follows the device's setting, the sun in the accent. Pairs with AD-B.", mobile_dark_light),
             ("C", "Swatches", "The palette as a fan of colour chips, the front one in the accent.", mobile_swatches),
+            ("D", "Colour ring", "A phone inside a ring of the palette's colours, one of them the accent.", mobile_ring),
+            ("E", "Roller", "A paint roller passing over a phone, leaving it in the accent.", mobile_roller),
+            ("F", "Companion", "A phone in front of a desktop window, the same accent on both: one palette, two libraries.", mobile_companion),
         ],
     },
 ]

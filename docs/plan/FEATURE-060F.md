@@ -1,6 +1,6 @@
 # FEATURE-060F — Avalonia libraries icon variants
 
-**Status:** IN PROGRESS
+**Status:** DONE
 **Type:** FEATURE
 **Branch:** feature/feature-060f-phase01-shell-variants-docking, feature/feature-060f-phase02-ribbon-dialog-controls, feature/feature-060f-phase03-screen-variants-swatches, feature/feature-060f-phase04-ring-roller-companion
 **Run:** feature/2026-12-30-avalonia-icon-variants
@@ -111,7 +111,7 @@ Acceptance: the common criteria; 504 variants for 17 applications; AM-A and AM-B
 
 ### PHASE04 — Mobile: colour ring, roller, companion
 
-**Status:** TODO
+**Status:** DONE
 
 Steps: shapes D–F, regenerate, review, verify, done doc; a contact sheet of all twelve shapes.
 
