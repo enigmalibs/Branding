@@ -1272,6 +1272,70 @@ def encryption_hybrid(p):
                                  (lens, p.accent))]
 
 
+# --- Enigma.Avalonia.Desktop ----------------------------------------------------------------------
+# A control library for desktop applications. Drawn without the tile's colour, like Enigma.WorkTracker, so
+# export.py takes any of them as is; light stays inside the drawings, as it vanishes on a light desktop.
+
+def crescent_d(cx, cy, r):
+    """A moon as path data: the disc (cx, cy, r) minus a slightly smaller one to its upper right."""
+    bite, q = r * 0.86, math.sqrt(0.5)
+    d = r * 0.735
+    along = (r * r - bite * bite + d * d) / (2 * d)
+    across = math.sqrt(r * r - along * along)
+    a, b = (((along + s * across) * q + cx, (s * across - along) * q + cy) for s in (-1, 1))
+    return f"M{pt(a)}A{n(r)} {n(r)} 0 1 0 {pt(b)}A{n(bite)} {n(bite)} 0 0 1 {pt(a)}Z"
+
+
+def dark_light_screen(x, y, w, h, r, sun, moon, size, p):
+    """A screen showing the theme's two variants: light with an accent sun above its rising diagonal, dark
+    with a moon below. `sun` and `moon` are their centres, `size` the sun's radius."""
+    k = r * (1 - math.sqrt(0.5))
+    dark = (f"M{pt((x + w - k, y + k))}A{r} {r} 0 0 1 {x + w} {y + r}V{y + h - r}A{r} {r} 0 0 1 {x + w - r} {y + h}"
+            f"H{x + r}A{r} {r} 0 0 1 {pt((x + k, y + h - k))}Z")
+    return [
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{p.light}"/>',
+        f'<path d="{dark}" fill="{p.deep}"/>',
+        f'<circle cx="{sun[0]}" cy="{sun[1]}" r="{size}" fill="{p.accent}"/>',
+        f'<path d="{crescent_d(*moon, size + 2)}" fill="{p.light}"/>',
+    ]
+
+
+def desktop_shell(p):
+    # Three panels, apart where Enigma.TextEditor's window is one: the title bar, the navigation pane, the page.
+    bar = "M52 46H204A16 16 0 0 1 220 62V78H36V62A16 16 0 0 1 52 46Z" + "".join(
+        circle_d(x, 62, 5) for x in (166, 184, 202))
+    return [
+        f'<path d="{bar}" fill="{p.shade}" fill-rule="evenodd"/>',
+        f'<path d="M36 86H100V210H52A16 16 0 0 1 36 194Z" fill="{p.main}"/>',
+        f'<rect x="46" y="98" width="44" height="22" rx="7" fill="{p.accent}"/>',
+        *(f'<rect x="46" y="{y}" width="44" height="14" rx="5" fill="{p.deep}"/>' for y in (132, 156, 180)),
+        f'<path d="M108 86H220V194A16 16 0 0 1 204 210H108Z" fill="{p.main}"/>',
+        f'<rect x="122" y="100" width="84" height="44" rx="8" fill="{p.light}"/>',
+        f'<rect x="122" y="156" width="84" height="12" rx="4" fill="{p.deep}"/>',
+        f'<rect x="122" y="178" width="56" height="12" rx="4" fill="{p.deep}"/>',
+    ]
+
+
+def desktop_dark_light(p):
+    return [
+        f'<rect x="112" y="170" width="32" height="34" fill="{p.shade}"/>',
+        f'<rect x="80" y="198" width="96" height="16" rx="8" fill="{p.main}"/>',
+        f'<rect x="34" y="42" width="188" height="136" rx="18" fill="{p.main}"/>',
+        *dark_light_screen(48, 56, 160, 108, 8, (90, 91), (168, 129), 22, p),
+    ]
+
+
+def desktop_docking(p):
+    # DockPosition's five zones: a tabbed pane in the centre, and an edge on each side of it.
+    edges = ((82, 36, 92, 38, p.shade), (182, 82, 38, 92, p.accent), (82, 182, 92, 38, p.shade), (36, 82, 38, 92, p.shade))
+    return [
+        *(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{color}"/>' for x, y, w, h, color in edges),
+        f'<rect x="82" y="82" width="92" height="92" rx="10" fill="{p.main}"/>',
+        f'<rect x="94" y="94" width="36" height="16" rx="6" fill="{p.light}"/>',
+        f'<rect x="136" y="94" width="26" height="16" rx="6" fill="{p.deep}"/>',
+    ]
+
+
 APPS = [
     {
         "key": "git-client", "prefix": "GC", "name": "Enigma.GitClient",
@@ -1436,6 +1500,15 @@ APPS = [
             ("D", "Page to bytes", "A page whose header stays readable while the rest breaks up into encrypted bytes, in the accent.", encryption_page),
             ("E", "Stream", "Lines of text pass an accent lock and come out as bytes.", encryption_stream),
             ("F", "Hybrid", "RSA and ML-KEM overlapping, the keyhole in what they share: it takes both keys.", encryption_hybrid),
+        ],
+    },
+    {
+        "key": "avalonia-desktop", "prefix": "AD", "name": "Enigma.Avalonia.Desktop",
+        "about": "A control library for Avalonia desktop applications: a navigation shell, a ribbon, a docking host, editors, dialogs and one theme, dark and light.",
+        "shapes": [
+            ("A", "Shell", "The navigation shell: a window's title bar, page and navigation pane, the selected item in the accent.", desktop_shell),
+            ("B", "Dark and light", "The theme's two variants on one monitor, the sun in the accent.", desktop_dark_light),
+            ("C", "Docking", "The five places a pane can drop: the centre of a group, or one of its edges, in the accent.", desktop_docking),
         ],
     },
 ]

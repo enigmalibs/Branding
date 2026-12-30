@@ -1,6 +1,6 @@
 # FEATURE-060F — Avalonia libraries icon variants
 
-**Status:** TODO
+**Status:** IN PROGRESS
 **Type:** FEATURE
 **Branch:** feature/feature-060f-phase01-shell-variants-docking, feature/feature-060f-phase02-ribbon-dialog-controls, feature/feature-060f-phase03-screen-variants-swatches, feature/feature-060f-phase04-ring-roller-companion
 **Run:** feature/2026-12-30-avalonia-icon-variants
@@ -83,7 +83,7 @@ Criteria common to the phases, for the shapes each one adds:
 
 ### PHASE01 — Desktop: shell, dark/light, docking
 
-**Status:** TODO
+**Status:** DONE
 
 Steps:
 1. `generate.py`: an `# --- Enigma.Avalonia.Desktop` section with shapes A–C; the `avalonia-desktop` entry.

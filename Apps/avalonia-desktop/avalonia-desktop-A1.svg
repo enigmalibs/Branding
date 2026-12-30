@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AD-A1: Enigma.Avalonia.Desktop, Shell, Classic -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M52 46H204A16 16 0 0 1 220 62V78H36V62A16 16 0 0 1 52 46ZM161 62A5 5 0 1 0 171 62A5 5 0 1 0 161 62ZM179 62A5 5 0 1 0 189 62A5 5 0 1 0 179 62ZM197 62A5 5 0 1 0 207 62A5 5 0 1 0 197 62Z" fill="#2558C4" fill-rule="evenodd"/>
+  <path d="M36 86H100V210H52A16 16 0 0 1 36 194Z" fill="#3574F0"/>
+  <rect x="46" y="98" width="44" height="22" rx="7" fill="#3FB950"/>
+  <rect x="46" y="132" width="44" height="14" rx="5" fill="#2D56A8"/>
+  <rect x="46" y="156" width="44" height="14" rx="5" fill="#2D56A8"/>
+  <rect x="46" y="180" width="44" height="14" rx="5" fill="#2D56A8"/>
+  <path d="M108 86H220V194A16 16 0 0 1 204 210H108Z" fill="#3574F0"/>
+  <rect x="122" y="100" width="84" height="44" rx="8" fill="#CFDDFB"/>
+  <rect x="122" y="156" width="84" height="12" rx="4" fill="#2D56A8"/>
+  <rect x="122" y="178" width="56" height="12" rx="4" fill="#2D56A8"/>
+</svg>
