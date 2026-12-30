@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IC-B5: Enigma.Icons, Vector path, Mint & Pink -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M117 205L54 142A44.55 44.55 0 0 1 117 79A44.55 44.55 0 0 1 180 142Z" fill="none" stroke="#93DDBA" stroke-width="18"/>
+  <rect x="102" y="64" width="30" height="30" rx="7" fill="#68C29A"/>
+  <rect x="165" y="127" width="30" height="30" rx="7" fill="#68C29A"/>
+  <rect x="102" y="190" width="30" height="30" rx="7" fill="#68C29A"/>
+  <rect x="39" y="127" width="30" height="30" rx="7" fill="#68C29A"/>
+  <path d="M150 49L210 109" fill="none" stroke="#F4A2C0" stroke-width="10"/>
+  <circle cx="150" cy="49" r="12" fill="#F4A2C0"/>
+  <circle cx="210" cy="109" r="12" fill="#F4A2C0"/>
+  <rect x="163" y="62" width="34" height="34" rx="8" fill="#F4A2C0"/>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IC-C4: Enigma.Icons, Markup, Lavender & Peach -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="#1E1F22"/>
+  <path d="M80 72L44 128L80 184" fill="none" stroke="#B8A6F2" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M176 72L212 128L176 184" fill="none" stroke="#B8A6F2" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M122.69 88.06A6 6 0 0 1 133.31 88.06L143.82 107.98A3 3 0 0 0 145.96 109.53L168.15 113.37A6 6 0 0 1 171.43 123.47L155.73 139.62A3 3 0 0 0 154.92 142.14L158.12 164.43A6 6 0 0 1 149.54 170.67L129.32 160.73A3 3 0 0 0 126.68 160.73L106.46 170.67A6 6 0 0 1 97.88 164.43L101.08 142.14A3 3 0 0 0 100.27 139.62L84.57 123.47A6 6 0 0 1 87.85 113.37L110.04 109.53A3 3 0 0 0 112.18 107.98Z" fill="#FFB894"/>
+</svg>
