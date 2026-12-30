@@ -182,6 +182,18 @@ def core_small_live(p):
             for row in range(3) for col in range(3)]
 
 
+def icons_small_live(p):
+    # The four glyphs, 6 grid steps each and 2 apart. The heart's notch is deeper than the master's, to show at
+    # 16 px, and the top edge of the star's arms lies next to the grid line at 176.
+    house = g.rounded_poly_d([(64, 16), (112, 64), (112, 112), (16, 112), (16, 64)], [6, 6, 8, 8, 6])
+    return [
+        f'<path d="{house}M48 112V80H80V112Z" fill="{p.main}" fill-rule="evenodd"/>',
+        f'<path d="M192 112L144 64V36A20 20 0 0 1 182 28L192 48L202 28A20 20 0 0 1 240 36V64Z" fill="{p.accent}"/>',
+        f'<path d="{g.star_d(64, 193, 53, 3)}" fill="{p.shade}"/>',
+        f'<path d="M184 144.7A48 48 0 1 0 239.3 200A42 42 0 0 1 184 144.7Z" fill="{p.main}"/>',
+    ]
+
+
 # Application key, chosen variant (shape letter, palette number), file stem, and small drawing or None.
 CHOSEN = [
     ("git-client", "A", 2, "enigma-git-client", git_client_small_live),
@@ -197,6 +209,7 @@ CHOSEN = [
     ("draw", "A", 2, "enigma-draw", draw_small_live),
     ("tasks", "A", 2, "enigma-tasks", tasks_small_live),
     ("core", "C", 2, "enigma-core", core_small_live),
+    ("icons", "A", 2, "enigma-icons", icons_small_live),
 ]
 
 
